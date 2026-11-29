@@ -1,0 +1,220 @@
+/* 淺灰與白色極簡風格：白底、淺灰面板與細邊框、強制覆蓋綠底/藍底 */
+:root {
+  --c-primary: #5a595e;
+  --c-primary-dark: #2c2c30;
+  --c-primary-soft: #f2f2f4;
+  --c-bg: #ffffff;
+  --c-panel: #f7f7f8;
+  --c-border: #dcdce0;
+  --c-text: #303030;
+  --c-text-soft: #737278;
+  --c-success: #5a595e;
+  --c-danger: #68676d;
+  --c-warning: #616066;
+  --c-hover: #eaeaece;
+
+  --el-color-primary: #5a595e;
+  --el-color-primary-light-3: #b8b7bc;
+  --el-color-primary-light-5: #d2d1d5;
+  --el-color-primary-light-7: #e5e5e8;
+  --el-color-primary-light-8: #ededef;
+  --el-color-primary-light-9: #f5f5f6;
+  --el-color-primary-dark-2: #3b3a3e;
+
+  --el-color-success: #5a595e;
+  --el-color-success-light-3: #b8b7bc;
+  --el-color-success-light-5: #d2d1d5;
+  --el-color-success-light-7: #e5e5e8;
+  --el-color-success-light-8: #ededef;
+  --el-color-success-light-9: #f5f5f6;
+  --el-color-success-dark-2: #3b3a3e;
+
+  --el-color-warning: #616066;
+  --el-color-danger: #68676d;
+  --el-color-info: #737278;
+  --el-text-color-primary: #303030;
+  --el-text-color-regular: #303030;
+  --el-border-color: #c6c6ca;
+  --el-border-color-light: #dcdce0;
+  --el-border-color-lighter: #ececef;
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 4px;
+  --el-font-size-base: 14px;
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: "GitLab Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: var(--c-primary-dark);
+}
+
+/* 面板 / 篩選列 */
+.card {
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.filters .f {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.filters .spacer {
+  flex: 1;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--c-text-soft);
+}
+
+.pos {
+  color: var(--c-success);
+}
+
+.neg {
+  color: var(--c-danger);
+}
+
+/* 摘要卡 */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  padding: 12px 16px;
+}
+
+.kpi .t {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text-soft);
+}
+
+.kpi .v {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Element Plus 強制淺灰白覆蓋 */
+.el-table {
+  --el-table-header-bg-color: var(--c-panel);
+  --el-table-row-hover-bg-color: var(--c-primary-soft);
+  --el-table-border-color: var(--c-border);
+}
+
+.el-table th.el-table__cell {
+  background: var(--c-panel) !important;
+  color: var(--c-text) !important;
+  font-weight: 600;
+}
+
+.el-button {
+  font-weight: 400;
+}
+
+.el-button--default:not(.is-link):not(.is-text) {
+  background-color: #ffffff !important;
+  border-color: #c6c6ca !important;
+  color: #303030 !important;
+}
+
+.el-button--default:not(.is-link):not(.is-text):hover {
+  background-color: #f2f2f4 !important;
+  border-color: #9b9aa0 !important;
+  color: #303030 !important;
+}
+
+.el-button--primary,
+.el-button--success {
+  background-color: #ededef !important;
+  border-color: #b8b7bc !important;
+  color: #2c2c30 !important;
+  --el-button-bg-color: #ededef;
+  --el-button-border-color: #b8b7bc;
+  --el-button-text-color: #2c2c30;
+  --el-button-hover-bg-color: #e2e2e5;
+  --el-button-hover-border-color: #9b9aa0;
+  --el-button-hover-text-color: #2c2c30;
+  --el-button-active-bg-color: #d6d6da;
+  --el-button-active-border-color: #89888d;
+  --el-button-active-text-color: #2c2c30;
+}
+
+.el-button--primary:hover,
+.el-button--success:hover {
+  background-color: #e2e2e5 !important;
+  border-color: #9b9aa0 !important;
+  color: #2c2c30 !important;
+}
+
+.el-tag--success,
+.el-alert--success {
+  background-color: #f2f2f4 !important;
+  border-color: #c6c6ca !important;
+  color: #303030 !important;
+}
+
+.el-pager li.is-active {
+  background-color: #ededef !important;
+  color: #2c2c30 !important;
+  border-color: #9b9aa0 !important;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: #ededef !important;
+  color: #2c2c30 !important;
+  border-color: #9b9aa0 !important;
+  box-shadow: -1px 0 0 0 #9b9aa0 !important;
+}
+
+.el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+  color: var(--c-text) !important;
+  font-weight: 600;
+}
+
+/* 沿用原專案的共用樣式名稱（StaffAsset 等頁面使用） */
+.page {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

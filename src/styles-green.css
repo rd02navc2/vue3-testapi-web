@@ -1,0 +1,25 @@
+:root {
+  --c-primary: #1f7a66;
+  --c-primary-dark: #14403a;
+  --c-bg: #eef1f5;
+  --el-color-primary: #1f7a66;
+  --el-color-success: #2a9d6f;
+}
+html, body, #app { height: 100%; margin: 0; }
+body { background: var(--c-bg); font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: #26323a; }
+.card { background: #fff; border-radius: 10px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(20, 40, 60, .08); margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.filters .f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #667; }
+.filters .spacer { flex: 1; }
+.note { margin-top: 10px; font-size: 13px; color: #78848c; }
+.pos { color: #1f7a4d; }
+.neg { color: #c9372c; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.kpi { background: #fff; border-radius: 10px; padding: 14px 20px; box-shadow: 0 1px 4px rgba(20, 40, 60, .08); }
+.kpi .t { font-size: 13px; color: #78848c; }
+.kpi .v { font-size: 28px; font-weight: 700; margin-top: 4px; }
+.el-table th.el-table__cell { background: #e9f1ee !important; color: #1b4d41; }
+
+/* 沿用原專案的共用樣式名稱（StaffAsset 等頁面使用） */
+.page { height: 100%; box-sizing: border-box; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
