@@ -3,18 +3,64 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 /** group 僅用於側邊選單分組標題 */
 export const menus = [
   { path: '/', title: '首頁', component: () => import('./views/Home.vue') },
-  { group: 'Report - APP', path: '/app-report', title: 'app 報表測試頁面', component: () => import('./views/AppReport.vue') },
-  { group: 'Report - 資產作業', path: '/staff-asset', title: '個人資產設備盤點', component: () => import('./views/StaffAsset.vue') },
+  { group: 'Gateway-APP', path: '/gateway-admin', title: 'Gateway 測試頁面', component: () => import('./views/GatewayAdmin.vue') },
+  { group: 'Report-APP', path: '/app-report', title: 'app 報表測試頁面', component: () => import('./views/AppReport.vue') },
+  { group: 'Report-資產作業', path: '/staff-asset', title: '個人資產設備盤點', component: () => import('./views/StaffAsset.vue') },
+  { path: '/assset-inventory-admin', title: '資產盤點管理作業', component: () => import('./views/AssetInventoryAdmin.vue') },
+  { path: '/assset-staff-confirm', title: '員工個人資產盤點確認', component: () => import('./views/StaffAssetConfirm.vue') },
+  { path: '/it-request-page', title: '資訊需求單管理頁面', component: () => import('./views/ITRequestPage.vue') },
+  { path: '/assset-scrapped-query', title: '已報廢資產查詢', component: () => import('./views/AssetScrappedQuery.vue') },
+  { path: '/budget-workbench', title: '日預算編製、匯入與審核', component: () => import('./views/BudgetWorkbench.vue') },
+  { path: '/budget-except-counter', title: '例外專櫃管理', component: () => import('./views/BudgetExceptCounter.vue') },
+  { path: '/budget-param-config', title: '預算通知郵件參數設定', component: () => import('./views/BudgetParamConfig.vue') },
+  { path: '/campaign-set-admin', title: '活動設定管理', component: () => import('./views/CampaignSetAdmin.vue') },
+  { path: '/campaign-redeem-page', title: '活動兌換作業與紀錄查詢', component: () => import('./views/CampaignRedeemPage.vue') },
+  { path: '/campaign-statistics', title: '活動兌換統計報表', component: () => import('./views/CampaignStatistics.vue') },
+  { path: '/cardPointSet-admin', title: '卡片點數規則設定頁面', component: () => import('./views/CardPointSetAdmin.vue') },
+  { path: '/catch-analytics', title: '商品、會員與消費分析', component: () => import('./views/CatchAnalyticsView.vue') },
+  { path: '/catch-contract-dept', title: '部門、櫃位與合約查詢', component: () => import('./views/CatchContractDeptView.vue') },
+  { path: '/coupon-manage', title: '票券管理與查詢頁面', component: () => import('./views/CouponManagePage.vue') },
+  { path: '/door-control-unlimit', title: '門禁不受限名單管理', component: () => import('./views/DoorControlUnlimitPage.vue') },
+  { path: '/employee-directory', title: '員工資料查詢與人事明細', component: () => import('./views/EmployeeDirectoryPage.vue') },
+  { path: '/invoice-process', title: '發票與點數補登作業', component: () => import('./views/InvoiceProcessPage.vue') },
+  // { path: '/it-request-page', title: '資訊需求單管理頁面', component: () => import('./views/ITRequestPage.vue') },
+  { path: '/line-report-page', title: '交易筆數與客單價報表', component: () => import('./views/LineReportPage.vue') },
+  { path: '/login-page', title: '登入與登出頁面', component: () => import('./views/LoginPage.vue') },
+  { path: '/member-page', title: '會員與點數管理頁面', component: () => import('./views/MemberPage.vue') },
+  { path: '/MKTRequest-page', title: '行銷需求申請、簽核與信箱設定', component: () => import('./views/MKTRequestPage.vue') },
+  { path: '/parking-page', title: '停車折抵與月租車管理', component: () => import('./views/ParkingPage.vue') },
+  { path: '/parking-report-page', title: '停車折抵報表與明細查詢', component: () => import('./views/ParkingReportPage.vue') },
+  { path: '/pos-report-page', title: 'POS 交易報表與員工資料查詢', component: () => import('./views/PosReportPage.vue') },
+  { path: '/punch-report-page', title: '打卡異常與加班報表', component: () => import('./views/PunchReportPage.vue') },
+  { path: '/reading-space-page', title: '閱讀空間管理與報表', component: () => import('./views/ReadingSpacePage.vue') },
+  { path: '/report-catch-page', title: '報表 Excel 匯出與下載', component: () => import('./views/ReportPage.vue') },
+  { path: '/report-page', title: '報表產出與下載', component: () => import('./views/AssetScrappedQuery.vue') },
+  { path: '/SBReport-page', title: '接駁車統計與搭乘會員', component: () => import('./views/SBReportPage.vue') },
+  { path: '/TSProcess-page-query', title: '補登集點與電商交易', component: () => import('./views/TSProcessPage.vue') },
+
   { path: '/beyond-asset', title: '資訊設備換機歷史', component: () => import('./views/BeyondAsset.vue') },
-  { group: 'Revenue - 收益分析', path: '/sale', title: '銷售綜合分析', page: 'sale' },
-  { path: '/Revenue - mail', title: '樓層／業務／部門日報', page: 'mail' },
+  { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') },
+
+  { group: 'Revenue 收益分析', path: '/sale', title: '銷售綜合分析', page: 'sale' },
+  { path: '/mail', title: '樓層／業務／部門日報', page: 'mail' },
   { path: '/Revenue - ', title: '櫃位銷售分析', page: 'counter' },
-  { path: '/Revenue - more', title: '記錄／毛利／年度分析', page: 'more' },
-  { group: 'Revenue - 資料維護', path: '/check', title: '資料檢核', component: () => import('./views/DataCheck.vue') },
-  { path: '/Revenue - budget', title: '預算與業績維護', component: () => import('./views/Budget.vue') },
-  { path: '/Revenue - contrast', title: '對比日期設定', component: () => import('./views/Contrast.vue') },
-  { path: '/Revenue - mailset', title: '郵件設定', component: () => import('./views/MailSet.vue') }
-  
+  { path: '/more', title: '記錄／毛利／年度分析', page: 'more' },
+  { path: '/BIMailReportCentry', title: '影城派報報表產生', component: () => import('./views/BIMailReportCentryPage.vue') },
+  { path: '/BIMailReportPage', title: '派報業績分析', component: () => import('./views/BIMailReportPage.vue') },
+  { path: '/BIMailReportCentry', title: '影城派報報表產生', component: () => import('./views/BIMailReportCentryPage.vue') },
+  { path: '/BIReportPage', title: '營業業績報表產生與下載', component: () => import('./views/BIReportPage.vue') },
+  { group: 'Revenue 資料維護', path: '/check', title: '資料檢核', component: () => import('./views/DataCheck.vue') },
+  { path: '/budget', title: '預算與業績維護', component: () => import('./views/Budget.vue') },
+  { path: '/contrast', title: '對比日期設定', component: () => import('./views/Contrast.vue') },
+  { path: '/mailset', title: '郵件設定', component: () => import('./views/MailSet.vue') },
+  { path: '/BIRevenueAnalysisPage', title: 'BI 營收與同期對比分析', component: () => import('./views/BIRevenueAnalysisPage.vue') },
+  { path: '/budgetManagementPage', title: '預算與業績異動管理', component: () => import('./views/BudgetManagementPage.vue') },
+
+  { group: 'Surrounding 周邊管理系統', path: '/sale', title: '銷售綜合分析', page: 'sale' },
+
+
+  { path: '/mail', title: '樓層／業務／部門日報', page: 'mail' }
+
   
 ]
 
@@ -23,6 +69,7 @@ export const menuGroups = menus.reduce((acc, item) => {
   if (item.group) {
     acc.push({
       group: item.group,
+      collapsed: true, // 預設收起（若習慣用 open 欄位可改為 open: false）
       children: [item]
     })
   } else if (acc.length > 0 && acc[acc.length - 1].group) {

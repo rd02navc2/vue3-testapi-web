@@ -62,10 +62,10 @@ const router = useRouter()
 const user = getCookie('COOKIE_LOGIN_USERNAME') || '—'
 const tabs = ref([])
 
-// 預設全部展開；若希望進站預設全部收合，將 true 改為 false 即可
+//dc- 預設全部展開；若希望進站預設全部收合，將 true 改為 false 即可
 const openMap = reactive(
   Object.fromEntries(
-    menuGroups.filter((g) => g.children).map((g) => [g.group, true])
+    menuGroups.filter((g) => g.children).map((g) => [g.group, false])
   )
 )
 
