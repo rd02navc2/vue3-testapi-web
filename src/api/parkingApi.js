@@ -1,69 +1,126 @@
 import axios from 'axios';
 
-const parkingClient = axios.create({
-  baseURL: 'http://192.168.5.70:8085/Report/rest/Parking',
-  withCredentials: true,
+const invoiceParkingClient = axios.create({
+  baseURL: 'http://192.168.5.70:8088/Surrounding/rest/pss/InvoiceParking',
+  timeout: 70000,
   headers: {
-    'Content-Type': 'application/json; charset=UTF-8',
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
   },
 });
 
-parkingClient.interceptors.response.use(
-  (response) => {
-    const data =
-      typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
-    // 注意 getDiscExec 成功時可能回傳 Success: "Y" 或不限期月租 Success: "R"
-    if (data && data.Success === 'N') {
-      return Promise.reject(new Error(data.ErrorMessage || data.Message || '停車作業失敗'));
-    }
-    return data;
+const parkingClient = axios.create({
+  baseURL: 'ttp://192.168.5.70:8088/Surrounding/rest/pss/Parking',
+  timeout: 70000,
+  headers: {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
   },
-  (error) => Promise.reject(error)
-);
+});
+
+function attachErrorInterceptor(client) {
+  client.interceptors.response.use(
+    (response) => response.data,
+    (error) => {
+      const data = error?.response?.data;
+      let message = error?.message || '網路請求異常';
+
+      if (typeof data === 'string' && data.trim()) {
+        try {
+          const parsed = JSON.parse(data);
+          message = parsed.message || parsed.error || data;
+        } catch {
+          message = data;
+        }
+      } else if (data && typeof data === 'object') {
+        message = data.message || data.error || JSON.stringify(data);
+      }
+
+      return Promise.reject(new Error(message));
+    }
+  );
+}
+
+attachErrorInterceptor(invoiceParkingClient);
+attachErrorInterceptor(parkingClient);
+
+function clean(val) {
+  return typeof val === 'string' ? val.trim() : val;
+}
 
 export const parkingApi = {
-  // 1. 月租車管理
-  getRentCar(body = {}) {
-    return parkingClient.post('/getRentCar', body);
+  // InvoiceParkingController: POST /appendInvoice4Parking
+  appendInvoice4Parking(payload) {
+    return invoiceParkingClient.post('/appendInvoice4Parking', {
+      invoiceDate: clean(payload.invoiceDate) || null,
+      invoiceNo: clean(payload.invoiceNo),
+      randomNo: clean(payload.randomNo) || null,
+      invoiceTime: clean(payload.invoiceTime) || null,
+      center: clean(payload.center) || null,
+      channel: clean(payload.channel),
+      tranXType: payload.tranXType !== '' && payload.tranXType !== null ? Number(payload.tranXType) : 0,
+      counterId: clean(payload.counterId) || null,
+      cardNo: clean(payload.cardNo) || null,
+      carNo: clean(payload.carNo),
+      promoteAmt: payload.promoteAmt !== '' && payload.promoteAmt !== null ? Number(payload.promoteAmt) : 0,
+    });
   },
 
-  saveRentCar(payload) {
-    // payload: { carNo, userName, isUnlimitedDate, startDate, endDate }
-    return parkingClient.post('/saveRentCar', payload);
+  // ParkingController: GET /checkCarNO
+  checkCarNo(carNo) {
+    return parkingClient.get('/checkCarNO', {
+      params: { carNo: clean(carNo) },
+    });
   },
 
-  delRentCar(carNo) {
-    return parkingClient.post('/delRentCar', { carNo });
+  // ParkingController: GET /getRemainSpace
+  getRemainSpace() {
+    return parkingClient.get('/getRemainSpace');
   },
 
-  // 2. 停車折抵規則設定
-  getDiscSet(body = {}, paging = { page: 1, rows: 50, sidx: '', sord: 'asc' }) {
-    return parkingClient.post('/getDiscSet', body, { params: paging });
+  // ParkingController: GET /getDiscount
+  getDiscount({ center, cardNo, carNo, promoteAmt }) {
+    return parkingClient.get('/getDiscount', {
+      params: {
+        center: clean(center) || undefined,
+        cardNo: clean(cardNo) || undefined,
+        carNo: clean(carNo) || undefined,
+        promoteAmt: promoteAmt !== '' && promoteAmt !== null ? Number(promoteAmt) : undefined,
+      },
+    });
   },
 
-  getDiscSetByID(discId) {
-    return parkingClient.post('/getDiscSetByID', { disc_id: discId });
+  // ParkingController: POST /sync
+  syncDiscount(payload) {
+    return parkingClient.post('/sync', {
+      userId: clean(payload.userId) || null,
+      userName: clean(payload.userName) || null,
+      center: clean(payload.center) || null,
+      cardNo: clean(payload.cardNo) || null,
+      carNo: clean(payload.carNo),
+      pNo: payload.pNo !== '' && payload.pNo !== null ? Number(payload.pNo) : -1,
+      isRent: clean(payload.isRent) || 'N',
+      enterDt: clean(payload.enterDt) || null,
+      exitDt: clean(payload.exitDt) || null,
+      parkingHour: Number(payload.parkingHour ?? 0),
+      parkingFee: Number(payload.parkingFee ?? 0),
+      discFee: Number(payload.discFee ?? 0),
+      payAmt: Number(payload.payAmt ?? 0),
+      paidAmt: Number(payload.paidAmt ?? 0),
+      totDiscHour: Number(payload.totDiscHour ?? 0),
+      realDiscHour: Number(payload.realDiscHour ?? 0),
+      otherDiscFee: Number(payload.otherDiscFee ?? 0),
+      otherDiscHour: Number(payload.otherDiscHour ?? 0),
+      discount: Array.isArray(payload.discount) ? payload.discount : [],
+    });
   },
 
-  saveDiscSet(payload) {
-    // payload: { status: 'I' | 'U', disc_id, disc_name, disc_desc, disc_hour, is_active, is_unlimited_hour, hour_max, sort_order }
-    return parkingClient.post('/saveDiscSet', payload);
-  },
-
-  // 3. 停車試算與折抵執行
-  getDiscExec(body) {
-    // body: { card_id, car_no }
-    return parkingClient.post('/getDiscExec', body);
-  },
-
-  updateDiscExec(payload) {
-    // payload: { is_checkd: 'Y' | 'N', p_no, user_id, card_id, car_no, disc_id, update_value }
-    return parkingClient.post('/updateDiscExec', payload);
-  },
-
-  // 4. 依車牌查詢歷史折抵紀錄
-  getHistByCarNO(body) {
-    // body: { car_no, page, rows, sidx, sord }
-    return parkingClient.post('/getHistByCarNO', body);
+  // ParkingController: POST /delCardNO
+  delCardNo({ center, cardNo, pNo }) {
+    return parkingClient.post('/delCardNO', {
+      center: clean(center),
+      cardNo: clean(cardNo),
+      pNo: pNo !== '' && pNo !== null ? Number(pNo) : null,
+    });
   },
 };

@@ -386,7 +386,7 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
-import { memberApi } from '@/api/memberApi';
+import { memberApi22 } from '@/api/memberApi22';
 
 const todayStr = new Date().toISOString().slice(0, 10);
 
@@ -472,14 +472,14 @@ async function handleMemberLookup() {
     const body = { card_id: lookupForm.card_id };
     let res;
     if (lookupForm.mode === 'vipRoom') {
-      res = await memberApi.getMemberData4VipRoom(body);
+      res = await memberApi22.getMemberData4VipRoom(body);
     } else if (lookupForm.mode === 'pd') {
-      res = await memberApi.getMemberData4PD(body);
+      res = await memberApi22.getMemberData4PD(body);
     } else if (lookupForm.mode === 'campaign') {
       body.sno = lookupForm.sno;
-      res = await memberApi.getMember4Campaign(body);
+      res = await memberApi22.getMember4Campaign(body);
     } else {
-      res = await memberApi.getMemberData(body);
+      res = await memberApi22.getMemberData(body);
     }
     memberResult.value = res;
   } catch (err) {
@@ -492,7 +492,7 @@ async function handleMemberLookup() {
 async function fetchVipList() {
   loading.value = true;
   try {
-    const res = await memberApi.getVipData({}, { page: 1, rows: 50, sidx: '', sord: 'asc' });
+    const res = await memberApi22.getVipData({}, { page: 1, rows: 50, sidx: '', sord: 'asc' });
     vipRows.value = res.rows || [];
   } catch (err) {
     setFeedback(false, err.message);
@@ -506,7 +506,7 @@ async function loadVipDetails(userId, period) {
   vipDetailPeriod.value = period;
   loading.value = true;
   try {
-    const fn = period === 'LY' ? memberApi.getLYVipDtl : memberApi.getTYVipDtl;
+    const fn = period === 'LY' ? memberApi22.getLYVipDtl : memberApi22.getTYVipDtl;
     const res = await fn({ user_id: userId }, { page: 1, rows: 50, sidx: '', sord: 'asc' });
     vipDetailRows.value = res.rows || [];
   } catch (err) {
@@ -520,7 +520,7 @@ async function handleToggleVipStatus(userId) {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await memberApi.updateStatus(userId);
+    await memberApi22.updateStatus(userId);
     setFeedback(true, `已切換會員 [${userId}] 的 VIP 狀態`);
     await fetchVipList();
   } catch (err) {
@@ -534,7 +534,7 @@ async function handleTransferPoint() {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await memberApi.transferPoint({ ...transferForm });
+    await memberApi22.transferPoint({ ...transferForm });
     setFeedback(true, `已成功將點數從 [${transferForm.old_card_id}] 移轉至 [${transferForm.new_card_id}]`);
     await fetchTransferLogs(1);
   } catch (err) {
@@ -547,7 +547,7 @@ async function handleTransferPoint() {
 async function fetchTransferLogs(targetPage = 1) {
   loading.value = true;
   try {
-    const res = await memberApi.getPointTransfer(
+    const res = await memberApi22.getPointTransfer(
       { sKey: transferFilter.sKey },
       { page: targetPage, rows: transferPaging.rows, sidx: 'access_date', sord: 'desc' }
     );
@@ -566,7 +566,7 @@ async function handleRunBetPoint() {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await memberApi.runBetPoint({ ...betForm });
+    await memberApi22.runBetPoint({ ...betForm });
     setFeedback(true, '加碼點數批次執行完成');
     await fetchBetLogs();
   } catch (err) {
@@ -579,7 +579,7 @@ async function handleRunBetPoint() {
 async function fetchBetLogs() {
   loading.value = true;
   try {
-    const res = await memberApi.showBetPointLog({});
+    const res = await memberApi22.showBetPointLog({});
     betLogRows.value = res.rows || [];
   } catch (err) {
     setFeedback(false, err.message);

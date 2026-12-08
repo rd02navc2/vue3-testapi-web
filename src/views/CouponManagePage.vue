@@ -285,7 +285,7 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
-import { couponApi } from '@/api/couponApi';
+import { couponApi2 } from '@/api/couponApi2';
 
 const activeTab = ref('coupon');
 const updating = ref(false);

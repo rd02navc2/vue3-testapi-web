@@ -1,54 +1,89 @@
 import axios from 'axios';
 
 const couponClient = axios.create({
-  baseURL: 'http://192.168.5.70:8085/Report/rest/Coupon',
+  baseURL: 'http://192.168.5.70:8088/Surrounding/rest/app/Coupon',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json; charset=UTF-8',
+    Accept: 'application/json',
   },
 });
 
+function parseIfJson(raw) {
+  if (typeof raw !== 'string') return raw;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      return JSON.parse(trimmed);
+    } catch {
+      return raw;
+    }
+  }
+  return raw;
+}
+
+function extractList(res) {
+  if (Array.isArray(res)) return res;
+  if (Array.isArray(res?.data)) return res.data;
+  if (Array.isArray(res?.rows)) return res.rows;
+  return [];
+}
+
 couponClient.interceptors.response.use(
   (response) => {
-    const res = response.data;
-    if (res && res.Success === 'N') {
-      return Promise.reject(new Error(res.ErrorMessage || res.Message || '操作失敗'));
+    const data = parseIfJson(response.data);
+    if (
+      data &&
+      typeof data === 'object' &&
+      !Array.isArray(data) &&
+      'code' in data &&
+      data.code !== null &&
+      data.code !== undefined
+    ) {
+      const codeStr = String(data.code);
+      const isErrorCode =
+        (codeStr !== '0' && codeStr !== '0000' && codeStr !== '200') ||
+        ('success' in data && data.success === false);
+      if (isErrorCode) {
+        return Promise.reject(
+          new Error(data.message || `優惠券查詢失敗 (code: ${data.code})`)
+        );
+      }
     }
-    return res;
+    return data;
   },
-  (error) => Promise.reject(error)
+  (error) => {
+    const parsedErr = parseIfJson(error?.response?.data);
+    const rawMsg =
+      (parsedErr && typeof parsedErr === 'object' && (parsedErr.message || parsedErr.ErrorMessage)) ||
+      (typeof parsedErr === 'string' && parsedErr) ||
+      error.message;
+    return Promise.reject(new Error(typeof rawMsg === 'string' ? rawMsg : '請求失敗'));
+  }
 );
 
 export const couponApi = {
-  // 1. 查詢票券現況 (isHist: 'N') 或 票券異動歷程 (isHist: 'Y')
-  getCoupon({ page = 1, rows = 10, coupon_from = '', coupon_end = '', isHist = 'N' }) {
-    return couponClient.post(
-      '/getCoupon',
-      { coupon_from, coupon_end, isHist },
-      { params: { page, rows } }
-    );
+  async getCouponStatus(couponID) {
+    const res = await couponClient.get('/getCouponStatus', {
+      params: { couponID },
+    });
+    return extractList(res);
   },
-
-  // 2. 批次更新票券區間有效日期 (sale_s_date ~ sale_e_date)
-  updateCouponDate(payload) {
-    // payload: { coupon_from, coupon_end, sale_s_date, sale_e_date }
-    return couponClient.post('/updateCouponDate', payload);
+  async getCouponStatus2(couponID) {
+    const res = await couponClient.post('/getCouponStatus2', { couponID });
+    return extractList(res);
   },
-
-  // 3. 查詢領券 / 交易紀錄 Log
-  getCouponLog({
-    page = 1,
-    rows = 10,
-    system_type = '全部',
-    sale_s_date = '',
-    sale_e_date = '',
-    sidx = 'access_date',
-    sord = 'ASC',
-  }) {
-    return couponClient.post(
-      '/getCouponLog',
-      { system_type, sale_s_date, sale_e_date, sidx, sord },
-      { params: { page, rows } }
-    );
+  async getCouponHistByMemberID(memberID, startDate, endDate) {
+    const safeMemberId = encodeURIComponent(String(memberID ?? '').trim());
+    const res = await couponClient.get(`/getCouponHistByMemberID/${safeMemberId}`, {
+      params: { startDate, endDate },
+    });
+    return extractList(res);
+  },
+  async getCouponType() {
+    const res = await couponClient.get('/getCouponType');
+    return extractList(res);
   },
 };
+
+export default couponApi;

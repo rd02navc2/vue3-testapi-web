@@ -1,86 +1,165 @@
 import axios from 'axios';
 
 const memberClient = axios.create({
-  baseURL: 'http://192.168.5.70:8085/Report/rest/Member',
+  baseURL: 'http://192.168.5.70:8088/Surrounding/rest/app/Member',
   withCredentials: true,
   headers: {
-    'Content-Type': 'application/json; charset=UTF-8',
+    Accept: 'application/json',
   },
 });
 
+function parseIfJson(raw) {
+  if (typeof raw !== 'string') return raw;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      return JSON.parse(trimmed);
+    } catch {
+      return raw;
+    }
+  }
+  return raw;
+}
+
 memberClient.interceptors.response.use(
   (response) => {
-    const data =
-      typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
-    if (data && data.Success === 'N') {
-      return Promise.reject(new Error(data.ErrorMessage || data.Message || '作業失敗'));
+    const data = parseIfJson(response.data);
+    if (
+      data &&
+      typeof data === 'object' &&
+      !Array.isArray(data) &&
+      'code' in data &&
+      data.code !== null &&
+      data.code !== undefined
+    ) {
+      const codeStr = String(data.code);
+      if (
+        codeStr !== '0' &&
+        codeStr !== '0000' &&
+        codeStr !== '200' &&
+        codeStr.toLowerCase() !== 'finished' &&
+        codeStr.toLowerCase() !== 'duplicate' &&
+        codeStr.toLowerCase() !== 'not_found'
+      ) {
+        return Promise.reject(
+          new Error(data.message || `會員作業失敗 (code: ${data.code})`)
+        );
+      }
     }
     return data;
   },
-  (error) => Promise.reject(error)
+  (error) => {
+    const parsedErr = parseIfJson(error?.response?.data);
+    const rawMsg =
+      (parsedErr && typeof parsedErr === 'object' && (parsedErr.message || parsedErr.ErrorMessage)) ||
+      (typeof parsedErr === 'string' && parsedErr) ||
+      error.message;
+    return Promise.reject(new Error(typeof rawMsg === 'string' ? rawMsg : '請求失敗'));
+  }
 );
 
 export const memberApi = {
-  // 1. 會員基本與點數查詢
-  getMemberData(body) {
-    // body: { card_id }
-    return memberClient.post('/getMemberData', body);
+  isExistLPK(memberID) {
+    const safeId = encodeURIComponent(String(memberID ?? '').trim());
+    return memberClient.get(`/isExistLPK/${safeId}`);
   },
 
-  // 2. 貴賓室會員與當月預約次數查詢
-  getMemberData4VipRoom(body) {
-    // body: { card_id }
-    return memberClient.post('/getMemberData4VipRoom', body);
+  addTempMember(center, memberId) {
+    return memberClient.get('/addTempMember', {
+      params: {
+        center: String(center ?? '').trim(),
+        memberId: String(memberId ?? '').trim(),
+      },
+    });
   },
 
-  // 3. 停車折抵會員查詢（含黑卡判斷）
-  getMemberData4PD(body) {
-    // body: { card_id }
-    return memberClient.post('/getMemberData4PD', body);
+  addRSTempMember(center, memberId) {
+    return memberClient.get('/addRSTempMember', {
+      params: {
+        center: String(center ?? '').trim(),
+        memberId: String(memberId ?? '').trim(),
+      },
+    });
   },
 
-  // 4. 活動兌換會員與兌換次數查詢
-  getMember4Campaign(body) {
-    // body: { card_id, sno }
-    return memberClient.post('/getMember4Campaign', body);
+  updMemberContact(params) {
+    return memberClient.get('/updMemberContact', {
+      params: {
+        memberId: String(params?.memberId ?? '').trim(),
+        mobile: String(params?.mobile ?? '').trim(),
+        email: String(params?.email ?? '').trim(),
+        addr: String(params?.addr ?? '').trim(),
+      },
+    });
   },
 
-  // 5. VIP 會員名單與年度消費統計
-  getVipData(body = {}, paging = { page: 1, rows: 20, sidx: '', sord: 'asc' }) {
-    return memberClient.post('/getVipData', body, { params: paging });
+  getAllCardByMemberID(memberID) {
+    const safeId = encodeURIComponent(String(memberID ?? '').trim());
+    return memberClient.get(`/getAllCardByMemberID/${safeId}`);
   },
 
-  // 6. 去年 / 今年 VIP 消費明細
-  getLYVipDtl(body, paging = { page: 1, rows: 50, sidx: '', sord: 'asc' }) {
-    // body: { user_id }
-    return memberClient.post('/getLYVipDtl', body, { params: paging });
+  getAllCardByID(id) {
+    const safeId = encodeURIComponent(String(id ?? '').trim());
+    return memberClient.get(`/getAllCardByID/${safeId}`);
   },
 
-  getTYVipDtl(body, paging = { page: 1, rows: 50, sidx: '', sord: 'asc' }) {
-    // body: { user_id }
-    return memberClient.post('/getTYVipDtl', body, { params: paging });
+  getPointByID(id) {
+    const safeId = encodeURIComponent(String(id ?? '').trim());
+    return memberClient.get(`/getPointByID/${safeId}`);
   },
 
-  // 7. 切換會員 VIP 狀態 (62 <-> 61)
-  updateStatus(userId) {
-    return memberClient.post('/updateStatus', { user_id: userId });
+  doHouseHold(tempMemberId, id) {
+    return memberClient.get('/doHouseHold', {
+      params: {
+        tempMemberId: String(tempMemberId ?? '').trim(),
+        id: String(id ?? '').trim(),
+      },
+    });
   },
 
-  // 8. 點數移轉紀錄查詢與執行轉點
-  getPointTransfer(body = { sKey: '' }, paging = { page: 1, rows: 20, sidx: 'access_date', sord: 'desc' }) {
-    return memberClient.post('/getPointTransfer', body, { params: paging });
+  doFormal(params) {
+    return memberClient.get('/doFormal', {
+      params: {
+        tempMemberId: String(params?.tempMemberId ?? '').trim(),
+        name: String(params?.name ?? '').trim(),
+        id: String(params?.id ?? '').trim(),
+        birthday: String(params?.birthday ?? '').trim(),
+        mobile: String(params?.mobile ?? '').trim(),
+        address: String(params?.address ?? '').trim(),
+        email: String(params?.email ?? '').trim(),
+      },
+    });
   },
 
-  transferPoint(payload) {
-    return memberClient.post('/transferPoint', payload);
+  getPointHistByMemberID(memberID, startDate, endDate) {
+    const safeId = encodeURIComponent(String(memberID ?? '').trim());
+    return memberClient.get(`/getPointHistByMemberID/${safeId}`, {
+      params: {
+        startDate: String(startDate ?? '').trim(),
+        endDate: String(endDate ?? '').trim(),
+      },
+    });
   },
 
-  // 9. 加碼點數執行與今日未顯示明細查詢
-  runBetPoint(payload) {
-    return memberClient.post('/runBetPoint', payload);
+  getMemberContact(memberID) {
+    const safeId = encodeURIComponent(String(memberID ?? '').trim());
+    return memberClient.get(`/getMemberContact/${safeId}`);
   },
 
-  showBetPointLog(body = {}) {
-    return memberClient.post('/showBetPointLog', body);
+  getMemberContactByID(id) {
+    const safeId = encodeURIComponent(String(id ?? '').trim());
+    return memberClient.get(`/getMemberContactByID/${safeId}`);
+  },
+
+  getMemberContactByCardID(cardID) {
+    const safeId = encodeURIComponent(String(cardID ?? '').trim());
+    return memberClient.get(`/getMemberContactByCardID/${safeId}`);
+  },
+
+  getMainCard(cardID) {
+    const safeId = encodeURIComponent(String(cardID ?? '').trim());
+    return memberClient.get(`/getMainCard/${safeId}`);
   },
 };
+
+export default memberApi;

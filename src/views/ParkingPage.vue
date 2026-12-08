@@ -395,7 +395,7 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
-import { parkingApi } from '@/api/parkingApi';
+import { parkingApi2 } from '@/api/parkingApi2';
 
 const todayStr = new Date().toISOString().slice(0, 10);
 
@@ -487,7 +487,7 @@ async function handleTrialCalc() {
   calcData.value = null;
   calcDetailRows.value = [];
   try {
-    const res = await parkingApi.getDiscExec({
+    const res = await parkingApi2.getDiscExec({
       card_id: execForm.card_id,
       car_no: execForm.car_no.toUpperCase(),
     });
@@ -513,7 +513,7 @@ async function handleAddExec() {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await parkingApi.updateDiscExec({
+    await parkingApi2.updateDiscExec({
       is_checkd: 'Y',
       p_no: calcDetailRows.value[0]?.p_no ?? null,
       user_id: addExecForm.user_id,
@@ -535,7 +535,7 @@ async function handleToggleExec(detailRow, flag) {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await parkingApi.updateDiscExec({
+    await parkingApi2.updateDiscExec({
       is_checkd: flag,
       p_no: detailRow.p_no ?? null,
       user_id: addExecForm.user_id,
@@ -559,7 +559,7 @@ async function fetchHist(targetPage = 1) {
   loading.value = true;
   setFeedback(true, '');
   try {
-    const res = await parkingApi.getHistByCarNO({
+    const res = await parkingApi2.getHistByCarNO({
       car_no: histForm.car_no.toUpperCase(),
       page: histForm.page,
       rows: histForm.rows,
@@ -580,7 +580,7 @@ async function fetchHist(targetPage = 1) {
 async function fetchDiscSet() {
   loading.value = true;
   try {
-    const res = await parkingApi.getDiscSet({}, { page: 1, rows: 50, sidx: '', sord: 'asc' });
+    const res = await parkingApi2.getDiscSet({}, { page: 1, rows: 50, sidx: '', sord: 'asc' });
     discList.value = res.rows || [];
   } catch (err) {
     setFeedback(false, err.message);
@@ -607,7 +607,7 @@ async function editRule(discId) {
   loading.value = true;
   setFeedback(true, '');
   try {
-    const res = await parkingApi.getDiscSetByID(discId);
+    const res = await parkingApi2.getDiscSetByID(discId);
     Object.assign(ruleForm, {
       status: 'U',
       disc_id: res.disc_id || discId,
@@ -630,7 +630,7 @@ async function handleSaveRule() {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await parkingApi.saveDiscSet({
+    await parkingApi2.saveDiscSet({
       ...ruleForm,
       disc_hour: ruleForm.disc_hour === '' ? '' : String(ruleForm.disc_hour),
     });
@@ -646,7 +646,7 @@ async function handleSaveRule() {
 async function fetchRentList() {
   loading.value = true;
   try {
-    const res = await parkingApi.getRentCar({});
+    const res = await parkingApi2.getRentCar({});
     rentRows.value = res.rows || [];
   } catch (err) {
     setFeedback(false, err.message);
@@ -667,7 +667,7 @@ async function handleSaveRent() {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await parkingApi.saveRentCar({
+    await parkingApi2.saveRentCar({
       carNo: rentForm.carNo.toUpperCase(),
       userName: rentForm.userName,
       isUnlimitedDate: rentForm.isUnlimitedDate ? 'true' : 'false',
@@ -687,7 +687,7 @@ async function handleDeleteRent(carNo) {
   acting.value = true;
   setFeedback(true, '');
   try {
-    await parkingApi.delRentCar(carNo);
+    await parkingApi2.delRentCar(carNo);
     setFeedback(true, `已刪除月租車 [${carNo}]`);
     await fetchRentList();
   } catch (err) {

@@ -3,9 +3,9 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 /** group 僅用於側邊選單分組標題 */
 export const menus = [
   { path: '/', title: '首頁', component: () => import('./views/Home.vue') },
-  { group: 'Gateway-APP', path: '/gateway-admin', title: 'Gateway 測試頁面', component: () => import('./views/GatewayAdmin.vue') },
-  { group: 'Report-APP', path: '/app-report', title: 'app 報表測試頁面', component: () => import('./views/AppReport.vue') },
-  { group: 'Report-資產作業', path: '/staff-asset', title: '個人資產設備盤點', component: () => import('./views/StaffAsset.vue') },
+  { group: 'Gateway APP', path: '/gateway-admin', title: 'Gateway 測試頁面', component: () => import('./views/GatewayAdmin.vue') },
+  { group: 'Report APP', path: '/app-report', title: 'app 報表測試頁面', component: () => import('./views/AppReport.vue') },
+  { group: 'Report 資產作業', path: '/staff-asset', title: '個人資產設備盤點', component: () => import('./views/StaffAsset.vue') },
   { path: '/assset-inventory-admin', title: '資產盤點管理作業', component: () => import('./views/AssetInventoryAdmin.vue') },
   { path: '/assset-staff-confirm', title: '員工個人資產盤點確認', component: () => import('./views/StaffAssetConfirm.vue') },
   { path: '/it-request-page', title: '資訊需求單管理頁面', component: () => import('./views/ITRequestPage.vue') },
@@ -56,7 +56,29 @@ export const menus = [
   { path: '/BIRevenueAnalysisPage', title: 'BI 營收與同期對比分析', component: () => import('./views/BIRevenueAnalysisPage.vue') },
   { path: '/budgetManagementPage', title: '預算與業績異動管理', component: () => import('./views/BudgetManagementPage.vue') },
 
-  { group: 'Surrounding 周邊管理系統', path: '/sale', title: '銷售綜合分析', page: 'sale' },
+  { group: 'Surrounding 周邊管理', path: '/surrounding', title: '點數作業與排除專櫃', component: () => import('./views/BonusPointPage.vue') },
+  { path: '/hiefPayManagementPage', title: 'ChiefPay 贈獎與兌換', component: () => import('./views/HiefPayManagementPage.vue') },
+  { path: '/cardTypePage', title: '會員卡別查詢', component: () => import('./views/CardTypePage.vue') },
+  { path: '/counterManagementPage', title: '專櫃查詢與排除專櫃', component: () => import('./views/CounterManagementPage.vue') },
+  { path: '/couponManagementPage', title: '優惠券狀態、紀錄與券別', component: () => import('./views/CouponManagementPage.vue') },
+  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
+  { path: '/vipRoomControlPage', title: 'VIP 室購買、進出與退費', component: () => import('./views/VipRoomControlPage.vue') },
+  { path: '/ecInvoicePage', title: 'EC 發票字軌查詢', component: () => import('./views/EcInvoicePage.vue') },
+  { path: '/ecMemberManagementPage', title: 'EC 會員與點數作業管理', component: () => import('./views/EcMemberManagementPage.vue') },
+  { path: '/mfVerifyPage', title: '財政部載具與台新回拋驗證', component: () => import('./views/MfVerifyPage.vue') },
+  { path: '/redeemRulePage', title: 'EC 折抵規則查詢', component: () => import('./views/RedeemRulePage.vue') },
+  { path: '/erpManagementPage', title: 'ERP 點數、優惠券與發票', component: () => import('./views/ErpManagementPage.vue') },
+  { path: '/exchangeSettingPage', title: '查詢點數兌換主檔（LPQ_FILE）與排除兌換明細子檔（lprFile LPR_FILE）', component: () => import('./views/ExchangeSettingPage.vue') },
+  { path: '/invoiceManagementPage', title: '發票管理', component: () => import('./views/InvoiceManagementPage.vue') },
+  { path: '/memberManagementPage', title: '會員管理', component: () => import('./views/MemberManagementPage.vue') },
+  { path: '/posOperationsPage', title: 'POS 及 行動支付', component: () => import('./views/PosOperationsPage.vue') },
+  { path: '/pos2OperationsPage', title: 'POS2 及 行動支付', component: () => import('./views/Pos2OperationsPage.vue') },
+  { path: '/parkingOperationsPage', title: 'PSS 停車與會員', component: () => import('./views/ParkingOperationsPage.vue') },
+  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
+  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
+  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
+  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
+  { path: '/CardTypePage', title: '會員卡別查詢', component: () => import('./views/CardTypePage.vue') },
 
 
   { path: '/mail', title: '樓層／業務／部門日報', page: 'mail' }

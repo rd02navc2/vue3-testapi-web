@@ -229,7 +229,7 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
-import { cardApi } from '@/api/cardApi';
+import { cardApi2 } from '@/api/cardApi2';
 
 const weekOptions = [
   { key: 'w_1', label: '週一' },

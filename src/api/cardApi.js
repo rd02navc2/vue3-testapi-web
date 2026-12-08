@@ -1,42 +1,54 @@
 import axios from 'axios';
 
 const cardClient = axios.create({
-  baseURL: 'http://192.168.5.70:8085/Report/rest/Card',
+  baseURL: 'http://192.168.5.70:8088/Surrounding/rest/app/Card',
   withCredentials: true,
   headers: {
-    'Content-Type': 'application/json; charset=UTF-8',
+    Accept: 'application/json',
   },
 });
 
+function parseIfJson(raw) {
+  if (typeof raw !== 'string') return raw;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      return JSON.parse(trimmed);
+    } catch {
+      return raw;
+    }
+  }
+  return raw;
+}
+
 cardClient.interceptors.response.use(
   (response) => {
-    const res = response.data;
-    if (res && res.Success === 'N') {
-      return Promise.reject(new Error(res.ErrorMessage || res.Message || '操作失敗'));
+    const data = parseIfJson(response.data);
+    if (data && typeof data === 'object' && !Array.isArray(data) && 'code' in data && String(data.code) !== '0') {
+      return Promise.reject(
+        new Error(data.message || `查詢卡別失敗 (code: ${data.code})`)
+      );
     }
-    return res;
+    return data;
   },
-  (error) => Promise.reject(error)
+  (error) => {
+    const parsedErr = parseIfJson(error?.response?.data);
+    const rawMsg =
+      (parsedErr && typeof parsedErr === 'object' && (parsedErr.message || parsedErr.ErrorMessage)) ||
+      (typeof parsedErr === 'string' && parsedErr) ||
+      error.message;
+    return Promise.reject(new Error(typeof rawMsg === 'string' ? rawMsg : '請求失敗'));
+  }
 );
 
 export const cardApi = {
-  // 1. 取得卡片點數設定清單 (支援排序參數 sidx, sord)
-  getCard(params = { sidx: 'sort_order', sord: 'ASC' }) {
-    return cardClient.post('/getCard', params, {
-      params: { sidx: params.sidx, sord: params.sord },
-    });
-  },
-
-  // 2. 依 card_id 與 sno 取得單筆卡片設定明細
-  getCardByID(cardId, sno) {
-    return cardClient.post('/getCardByID', {
-      card_id: cardId,
-      sno,
-    });
-  },
-
-  // 3. 新增 ('I') 或更新 ('U') 卡片點數設定
-  saveCard(payload) {
-    return cardClient.post('/saveCard', payload);
+  async getCardType() {
+    const res = await cardClient.get('/getCardType');
+    if (Array.isArray(res)) return res;
+    if (Array.isArray(res?.data)) return res.data;
+    if (Array.isArray(res?.rows)) return res.rows;
+    return [];
   },
 };
+
+export default cardApi;
