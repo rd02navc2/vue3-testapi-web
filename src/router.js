@@ -74,16 +74,9 @@ export const menus = [
   { path: '/posOperationsPage', title: 'POS 及 行動支付', component: () => import('./views/PosOperationsPage.vue') },
   { path: '/pos2OperationsPage', title: 'POS2 及 行動支付', component: () => import('./views/Pos2OperationsPage.vue') },
   { path: '/parkingOperationsPage', title: 'PSS 停車與會員', component: () => import('./views/ParkingOperationsPage.vue') },
-  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
-  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
-  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
-  { path: '/doorControlPage', title: '門禁刷卡進場模擬與查詢', component: () => import('./views/DoorControlPage.vue') },
-  { path: '/CardTypePage', title: '會員卡別查詢', component: () => import('./views/CardTypePage.vue') },
+  { path: '/sposOperationsPage', title: 'SPOS', component: () => import('./views/SposOperationsPage.vue') },
+  { path: '/tsPaymentConsolePage', title: '訂位', component: () => import('./views/TsPaymentConsolePage.vue') }
 
-
-  { path: '/mail', title: '樓層／業務／部門日報', page: 'mail' }
-
-  
 ]
 
 /** 將 menus 轉為可供側邊欄收合的群組樹狀結構 */

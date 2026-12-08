@@ -2,7 +2,7 @@ import axios from 'axios';
 
 function createClient(baseURL) {
   const client = axios.create({
-    baseURL,
+    baseURL, 'http://192.168.5.70:8088/Surrounding/rest/pos2',
     timeout: 70000,
     headers: {
       Accept: 'application/json',
