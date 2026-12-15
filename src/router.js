@@ -3,7 +3,6 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 /** group 僅用於側邊選單分組標題 */
 export const menus = [
   { path: '/', title: '首頁', component: () => import('./views/Home.vue') },
-  { group: 'Gateway APP', path: '/gateway-admin', title: 'Gateway 測試頁面', component: () => import('./views/GatewayAdmin.vue') },
   { group: 'Report APP', path: '/app-report', title: 'app 報表測試頁面', component: () => import('./views/AppReport.vue') },
   { group: 'Report 資產作業', path: '/staff-asset', title: '個人資產設備盤點', component: () => import('./views/StaffAsset.vue') },
   { path: '/assset-inventory-admin', title: '資產盤點管理作業', component: () => import('./views/AssetInventoryAdmin.vue') },
@@ -75,7 +74,38 @@ export const menus = [
   { path: '/pos2OperationsPage', title: 'POS2 及 行動支付', component: () => import('./views/Pos2OperationsPage.vue') },
   { path: '/parkingOperationsPage', title: 'PSS 停車與會員', component: () => import('./views/ParkingOperationsPage.vue') },
   { path: '/sposOperationsPage', title: 'SPOS', component: () => import('./views/SposOperationsPage.vue') },
-  { path: '/tsPaymentConsolePage', title: '訂位', component: () => import('./views/TsPaymentConsolePage.vue') }
+  { path: '/tsPaymentConsolePage', title: '訂位', component: () => import('./views/TsPaymentConsolePage.vue') },
+
+  { group: 'Yahoo 第三方', path: '/yahoo', title: '高階會員報表', component: () => import('./views/BossMemberReportPage.vue') },
+  { path: '/chickenSalePage', title: 'Chicken 銷售資料管理', component: () => import('./views/ChickenSalePage.vue') },
+  { path: '/financeReportPage', title: 'Finance 財務管理', component: () => import('./views/FinanceReportPage.vue') }, 
+  { path: '/keyinSalePage', title: 'Keyin 鍵入銷售資料管理', component: () => import('./views/KeyinSalePage.vue') },
+  
+  { path: '/mallCategoryPage', title: 'MallCategory 商城類別管理', component: () => import('./views/MallCategoryPage.vue') },
+  { path: '/nameBasePage', title: 'NameBase 名字與身分資料管理', component: () => import('./views/NameBasePage.vue') },
+  { path: '/orderPage', title: 'Order 訂單管理', component: () => import('./views/OrderPage.vue') },
+  { path: '/POSUpgradePage', title: 'POS 系統版更管理', component: () => import('./views/POSUpgradePage.vue') },
+
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+
+  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
+  { path: '/keyinSalePage', title: 'Keyin 鍵入銷售資料管理', component: () => import('./views/KeyinSalePage.vue') }
 
 ]
 
