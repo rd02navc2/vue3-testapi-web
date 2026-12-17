@@ -3,8 +3,8 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 /** group 僅用於側邊選單分組標題 */
 export const menus = [
   { path: '/', title: '首頁', component: () => import('./views/Home.vue') },
-  { group: 'Report APP', path: '/app-report', title: 'app 報表測試頁面', component: () => import('./views/AppReport.vue') },
-  { group: 'Report 資產作業', path: '/staff-asset', title: '個人資產設備盤點', component: () => import('./views/StaffAsset.vue') },
+  { group: 'Report APP 舊頁面', path: '/app-report', title: 'app 報表測試頁面', component: () => import('./views/AppReport.vue') },
+  { group: 'Report 資產作業 舊頁面', path: '/staff-asset', title: '個人資產設備盤點', component: () => import('./views/StaffAsset.vue') },
   { path: '/assset-inventory-admin', title: '資產盤點管理作業', component: () => import('./views/AssetInventoryAdmin.vue') },
   { path: '/assset-staff-confirm', title: '員工個人資產盤點確認', component: () => import('./views/StaffAssetConfirm.vue') },
   { path: '/it-request-page', title: '資訊需求單管理頁面', component: () => import('./views/ITRequestPage.vue') },
@@ -36,10 +36,22 @@ export const menus = [
   { path: '/report-page', title: '報表產出與下載', component: () => import('./views/AssetScrappedQuery.vue') },
   { path: '/SBReport-page', title: '接駁車統計與搭乘會員', component: () => import('./views/SBReportPage.vue') },
   { path: '/TSProcess-page-query', title: '補登集點與電商交易', component: () => import('./views/TSProcessPage.vue') },
-
+  //dc-
   { path: '/beyond-asset', title: '資訊設備換機歷史', component: () => import('./views/BeyondAsset.vue') },
   { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') },
 
+
+  //12-16
+  { group: 'Report APP', path: '/app-report2', title: 'AppReport 報表系統', component: () => import('./views/AppCounterDashboard.vue') },
+  { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
+  { path: '/budgetDashboard', title: 'Budget 預算管理系統', component: () => import('./views/BudgetDashboard.vue') },
+  //12-17
+  { path: '/campaignDashboard', title: 'Campaign 活動管理系統', component: () => import('./views/CampaignDashboard.vue') },
+  { path: '/campaignDashboard', title: 'Campaign 活動管理系統', component: () => import('./views/CampaignDashboard.vue') },
+
+
+
+  //01-
   { group: 'Revenue 收益分析', path: '/sale', title: '銷售綜合分析', page: 'sale' },
   { path: '/mail', title: '樓層／業務／部門日報', page: 'mail' },
   { path: '/Revenue - ', title: '櫃位銷售分析', page: 'counter' },
@@ -54,7 +66,8 @@ export const menus = [
   { path: '/mailset', title: '郵件設定', component: () => import('./views/MailSet.vue') },
   { path: '/BIRevenueAnalysisPage', title: 'BI 營收與同期對比分析', component: () => import('./views/BIRevenueAnalysisPage.vue') },
   { path: '/budgetManagementPage', title: '預算與業績異動管理', component: () => import('./views/BudgetManagementPage.vue') },
-
+  
+  //01-
   { group: 'Surrounding 周邊管理', path: '/surrounding', title: '點數作業與排除專櫃', component: () => import('./views/BonusPointPage.vue') },
   { path: '/hiefPayManagementPage', title: 'ChiefPay 贈獎與兌換', component: () => import('./views/HiefPayManagementPage.vue') },
   { path: '/cardTypePage', title: '會員卡別查詢', component: () => import('./views/CardTypePage.vue') },
@@ -76,36 +89,35 @@ export const menus = [
   { path: '/sposOperationsPage', title: 'SPOS', component: () => import('./views/SposOperationsPage.vue') },
   { path: '/tsPaymentConsolePage', title: '訂位', component: () => import('./views/TsPaymentConsolePage.vue') },
 
+
+
+
+
+  //12-15
   { group: 'Yahoo 第三方', path: '/yahoo', title: '高階會員報表', component: () => import('./views/BossMemberReportPage.vue') },
   { path: '/chickenSalePage', title: 'Chicken 銷售資料管理', component: () => import('./views/ChickenSalePage.vue') },
   { path: '/financeReportPage', title: 'Finance 財務管理', component: () => import('./views/FinanceReportPage.vue') }, 
   { path: '/keyinSalePage', title: 'Keyin 鍵入銷售資料管理', component: () => import('./views/KeyinSalePage.vue') },
-  
   { path: '/mallCategoryPage', title: 'MallCategory 商城類別管理', component: () => import('./views/MallCategoryPage.vue') },
   { path: '/nameBasePage', title: 'NameBase 名字與身分資料管理', component: () => import('./views/NameBasePage.vue') },
   { path: '/orderPage', title: 'Order 訂單管理', component: () => import('./views/OrderPage.vue') },
+  //12-21
   { path: '/POSUpgradePage', title: 'POS 系統版更管理', component: () => import('./views/POSUpgradePage.vue') },
+  { path: '/productDashboard', title: 'Product 產品管理', component: () => import('./views/ProductDashboard.vue') },
+  { path: '/productUploadDashboard', title: 'ProductUpload 產品上傳與價格管理', component: () => import('./views/ProductUploadDashboard.vue') },
+  { path: '/yahooReportDashboard', title: 'Report 報表與檔案下載', component: () => import('./views/YahooReportDashboard.vue') },
+  { path: '/returnManagementDashboard', title: 'Return 退貨管理', component: () => import('./views/ReturnManagementDashboard.vue') },
+  { path: '/storeCategoryDashboard', title: 'StoreCategory 商店類別管理', component: () => import('./views/StoreCategoryDashboard.vue') },
+  { path: '/storePaymentDashboard', title: 'StorePayment 商店付款方式管理', component: () => import('./views/StorePaymentDashboard.vue') },
+  { path: '/storeShippingDashboard', title: ' StoreShipping 商店出貨與物流方式管理', component: () => import('./views/StoreShippingDashboard.vue') },
+  { path: '/supplierDashboard', title: 'Supplier 供應商管理', component: () => import('./views/SupplierDashboard.vue') },
+  { path: '/sushiSaleDashboard', title: 'Sushi 壽司銷售與上傳管理', component: () => import('./views/SushiSaleDashboard.vue') },
+  { path: '/theaterSaleDashboard', title: 'Theater 影城銷售與上傳管理', component: () => import('./views/TheaterSaleDashboard.vue') },
+  { path: '/uniqloSaleDashboard', title: ' Uniqlo 銷售與上傳管理', component: () => import('./views/UniqloSaleDashboard.vue') },
+  { path: '/webSignDashboard', title: 'WebSign 網頁簽到管理', component: () => import('./views/WebSignDashboard.vue') },
+  { path: '/beyond-asset', title: '資訊設備換機歷史', component: () => import('./views/BeyondAsset.vue') },
+  { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') }
 
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-
-  { path: '/add-new', title: 'add-new', component: () => import('./views/OrderPage.vue') },
-  { path: '/keyinSalePage', title: 'Keyin 鍵入銷售資料管理', component: () => import('./views/KeyinSalePage.vue') }
 
 ]
 

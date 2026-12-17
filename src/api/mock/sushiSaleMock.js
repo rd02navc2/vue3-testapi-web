@@ -1,0 +1,42 @@
+export const mockSushiSaleRows = [
+  {
+    sale_date: '2026-12-10',
+    week: '四',
+    cust_number: 245,
+    fmb_income: 128600,
+    create_date: '2026-12-10 22:10:05.0',
+    update_date: '',
+  },
+  {
+    sale_date: '2026-12-11',
+    week: '五',
+    cust_number: 312,
+    fmb_income: 164200,
+    create_date: '2026-12-11 22:15:12.0',
+    update_date: '2026-12-11 23:02:40.0',
+  },
+  {
+    sale_date: '2026-12-12',
+    week: '六',
+    cust_number: 468,
+    fmb_income: 245900,
+    create_date: '2026-12-12 22:20:30.0',
+    update_date: '',
+  },
+  {
+    sale_date: '2026-12-13',
+    week: '日',
+    cust_number: 421,
+    fmb_income: 218400,
+    create_date: '2026-12-13 22:18:00.0',
+    update_date: '',
+  },
+  {
+    sale_date: '2026-12-14',
+    week: '一',
+    cust_number: 269,
+    fmb_income: 141500,
+    create_date: '2026-12-14 22:08:19.0',
+    update_date: '',
+  },
+];

@@ -1,0 +1,42 @@
+export const mockAppCounterRows = [
+  {
+    lpj04: '2026-12-10',
+    counter_all: 210,
+    counter_000: 18,
+    counter_app: 94,
+    counter_beyond: 148,
+    counter_non_beyond: 62,
+  },
+  {
+    lpj04: '2026-12-11',
+    counter_all: 225,
+    counter_000: 15,
+    counter_app: 108,
+    counter_beyond: 160,
+    counter_non_beyond: 65,
+  },
+  {
+    lpj04: '2026-12-12',
+    counter_all: 268,
+    counter_000: 21,
+    counter_app: 142,
+    counter_beyond: 192,
+    counter_non_beyond: 76,
+  },
+  {
+    lpj04: '2026-12-13',
+    counter_all: 254,
+    counter_000: 19,
+    counter_app: 135,
+    counter_beyond: 181,
+    counter_non_beyond: 73,
+  },
+  {
+    lpj04: '2026-12-14',
+    counter_all: 198,
+    counter_000: 14,
+    counter_app: 89,
+    counter_beyond: 138,
+    counter_non_beyond: 60,
+  },
+];

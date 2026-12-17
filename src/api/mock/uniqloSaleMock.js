@@ -1,0 +1,42 @@
+export const mockUniqloSaleRows = [
+  {
+    sale_date: '2026-12-10',
+    week: '四',
+    cust_number: 530,
+    fmb_income: 382400,
+    create_date: '2026-12-10 22:45:12.0',
+    update_date: '',
+  },
+  {
+    sale_date: '2026-12-11',
+    week: '五',
+    cust_number: 685,
+    fmb_income: 496800,
+    create_date: '2026-12-11 22:50:08.0',
+    update_date: '',
+  },
+  {
+    sale_date: '2026-12-12',
+    week: '六',
+    cust_number: 1120,
+    fmb_income: 845600,
+    create_date: '2026-12-12 22:55:34.0',
+    update_date: '2026-12-12 23:18:20.0',
+  },
+  {
+    sale_date: '2026-12-13',
+    week: '日',
+    cust_number: 1045,
+    fmb_income: 778200,
+    create_date: '2026-12-13 22:48:19.0',
+    update_date: '',
+  },
+  {
+    sale_date: '2026-12-14',
+    week: '一',
+    cust_number: 590,
+    fmb_income: 429500,
+    create_date: '2026-12-14 22:40:02.0',
+    update_date: '',
+  },
+];
