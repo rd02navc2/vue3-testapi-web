@@ -32,7 +32,6 @@ export const menus = [
   { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') },
 
   //dc-
-
   //12-16
   { group: 'Report APP', path: '/app-report2', title: 'AppReport 報表系統', component: () => import('./views/AppCounterDashboard.vue') },
   { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
@@ -44,7 +43,23 @@ export const menus = [
   { path: '/couponDashboard', title: 'Coupon 優惠券管理系統', component: () => import('./views/CouponDashboard.vue') },
   { path: '/doorControlDashboard', title: 'DoorControl 門禁管制系統', component: () => import('./views/DoorControlDashboard.vue') },
   { path: '/employeeDashboard', title: 'Employee 員工資料管理系統', component: () => import('./views/EmployeeDashboard.vue') },
-
+  { path: '/invoiceProcessDashboard', title: 'InvoiceProcess 發票處理系統', component: () => import('./views/InvoiceProcessDashboard.vue') },
+  //12-21
+  { path: '/invoiceReportDashboard', title: 'InvoiceReport 發票報表系統', component: () => import('./views/InvoiceReportDashboard.vue') },
+  { path: '/iTRequestDashboard', title: 'ITRequest 資訊需求系統', component: () => import('./views/ITRequestDashboard.vue') },
+  { path: '/lineReportDashboard', title: 'LineReport Line 報表系統', component: () => import('./views/LineReportDashboard.vue') },
+  { path: '/memberDashboard.vue', title: 'Member 會員管理系統', component: () => import('./views/MemberDashboard.vue') },
+  { path: '/mKTRequestDashboard', title: 'MKTRequest 行銷需求管理系統', component: () => import('./views/MKTRequestDashboard.vue') },
+  //12-22
+  { path: '/parkingDashboard', title: 'Parking 停車管理系統', component: () => import('./views/ParkingDashboard.vue') },
+  { path: '/parkingReportDashboard', title: 'ParkingReport 停車報表管理系統', component: () => import('./views/ParkingReportDashboard.vue') },
+  { path: '/posReportDashboard', title: 'PosReport POS 報表管理系統', component: () => import('./views/PosReportDashboard.vue') },
+  { path: '/punchReportDashboard', title: 'PunchReport 打卡報表管理系統', component: () => import('./views/PunchReportDashboard.vue') },
+  { path: '/readingSpaceDashboard', title: 'ReadingSpace 閱讀空間管理系統', component: () => import('./views/ReadingSpaceDashboard.vue') },
+  { path: '/reportDashboard', title: 'Report 報表與檔案下載管理系統', component: () => import('./views/ReportDashboard.vue') },
+  { path: '/reportCatchDashboard', title: 'ReportCatch 擷取報表管理系統', component: () => import('./views/ReportCatchDashboard.vue') },
+  { path: '/tSProcessReportDashboard.vue', title: 'TSProcess / Report 處理程序與電商管理系統', component: () => import('./views/TSProcessReportDashboard.vue') },
+  { path: '/VipRoomDashboard', title: 'VipRoom 貴賓室管理系統', component: () => import('./views/VipRoomDashboard.vue') },
 
 
 

@@ -1,171 +1,102 @@
 // src/api/productApi.js
-import { mockProductList, mockProductDetailMap, createMockProduct } from './mock/productMock.js';
+import { mockProducts, STATUS_MAP } from './mock/productMockData.js';
 
-const MOCK_STORAGE_KEY = 'BEYOND_PRODUCT_USE_MOCK';
-const DEFAULT_USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false';
-const BASE_URL = (import.meta.env.VITE_YAHOO_API_BASE || '/Yahoo/rest/').replace(/\/?$/, '/');
+const MOCK_STORAGE_KEY = 'yahoo_product_use_mock';
+const BASE_URL = '/Yahoo/rest';
+const PRODUCT_BASE_URL = `${BASE_URL}/Product`;
 
-let localProducts = structuredClone(mockProductList);
-
-/**
- * 取得目前 Mock 開關狀態（支援 ?mock=1 / ?mock=0 即時覆寫，其次讀 localStorage，最後回退 .env）
- */
 export function getUseMock() {
-  if (typeof window !== 'undefined') {
-    const params = new URLSearchParams(window.location.search);
-    const queryMock = params.get('mock');
-    if (queryMock === '1' || queryMock === 'true') return true;
-    if (queryMock === '0' || queryMock === 'false') return false;
-
-    const saved = window.localStorage.getItem(MOCK_STORAGE_KEY);
-    if (saved === 'true') return true;
-    if (saved === 'false') return false;
-  }
-  return DEFAULT_USE_MOCK;
+  const saved = localStorage.getItem(MOCK_STORAGE_KEY);
+  return saved === null ? true : saved === 'true';
 }
 
-/**
- * 設定並持久化 Mock 開關狀態
- */
-export function setUseMock(enabled) {
-  const value = Boolean(enabled);
-  if (typeof window !== 'undefined') {
-    window.localStorage.setItem(MOCK_STORAGE_KEY, String(value));
-  }
-  return value;
+export function setUseMock(flag) {
+  localStorage.setItem(MOCK_STORAGE_KEY, String(Boolean(flag)));
 }
 
-const delay = (ms = 250) => new Promise((resolve) => setTimeout(resolve, ms));
+function delay(ms = 250) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 function calcCommissionRate(salePrice, costPrice) {
-  const sale = Number(salePrice || 0);
-  const cost = Number(costPrice || 0);
+  const sale = Number(salePrice) || 0;
+  const cost = Number(costPrice) || 0;
   if (sale <= 0) return 0;
-  return Math.round(Math.round(((sale - cost) / sale) * 10000) / 100);
+  const rate = Math.round(((sale - cost) / sale) * 100) / 100;
+  return Math.round(rate * 100);
 }
 
-export async function fetchProducts({ platform = 'momo', key = '', status_id = '', page = 1, rows = 10 } = {}) {
-  if (getUseMock()) {
-    await delay(220);
-    const keyword = key.trim().toLowerCase();
-
-    const filtered = localProducts.filter((item) => {
-      const matchPlatform = !platform || item.platform === platform;
-      const matchStatus = status_id === '' || item.status_id === status_id;
-      const matchKey =
-        !keyword ||
-        String(item.ProductId || '').toLowerCase().includes(keyword) ||
-        String(item.CustomizedMainProductId || '').toLowerCase().includes(keyword) ||
-        String(item.ProductName || '').toLowerCase().includes(keyword) ||
-        String(item.c_name || '').toLowerCase().includes(keyword);
-      return matchPlatform && matchStatus && matchKey;
-    });
-
-    const records = filtered.length;
-    const total = Math.max(1, Math.ceil(records / rows));
-    const safePage = Math.min(Math.max(1, page), total);
-    const start = (safePage - 1) * rows;
-    const pageRows = filtered.slice(start, start + rows).map((item) => ({
-      ...item,
-      CommissionRate: calcCommissionRate(item.SalePrice, item.CostPrice),
-    }));
-
-    return {
-      Success: 'Y',
-      page: safePage,
-      total,
-      records,
-      rows: pageRows,
-    };
-  }
-
-  const params = new URLSearchParams({ page: String(page), rows: String(rows) });
-  const res = await fetch(`${BASE_URL}Product/getProduct?${params.toString()}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+async function requestJson(url, options = {}) {
+  const response = await fetch(url, {
     credentials: 'include',
-    body: JSON.stringify({ platform, key, status_id }),
+    headers: {
+      'Content-Type': 'application/json; charset=UTF-8',
+      ...(options.headers || {})
+    },
+    ...options
   });
-  return res.json();
-}
 
-export async function fetchProductDetail({ c_no, CustomizedMainProductId }) {
-  if (getUseMock()) {
-    await delay(180);
-    const key = `${c_no}::${CustomizedMainProductId}`;
-    return (
-      mockProductDetailMap[key] || {
-        Success: 'Y',
-        c_no,
-        CustomizedMainProductId,
-        ProductName: 'Mock 商品明細',
-        Yahoo: 'N',
-        Rakuten: 'N',
-        PChome: 'N',
-        momo: 'Y',
-        momo_MarketPrice: 1280,
-        momo_SalePrice: 990,
-        momo_CostPrice: 680,
-        momo_status_id: '0',
-        brief_desc: '比漾廣場精選商品',
-        detail_desc: '<p>Mock 商品詳細介紹內容</p>',
-        SpecDimensionAll: [],
-        ActivityCost: [],
-        StoreCategory: [],
-        momo_StoreCategory: ['M001'],
-      }
+  const rawText = await response.text();
+  const contentType = response.headers.get('content-type') || '';
+
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `預期 JSON 但收到 ${contentType || 'unknown'} (HTTP ${response.status}) @ ${url}：${rawText.slice(0, 200)}`
     );
   }
 
-  const res = await fetch(`${BASE_URL}Product/getProductById`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-    credentials: 'include',
-    body: JSON.stringify({ c_no, CustomizedMainProductId }),
-  });
-  return res.json();
+  const data = rawText ? JSON.parse(rawText) : {};
+  if (!response.ok && data.Success === undefined) {
+    return {
+      Success: 'N',
+      ErrorMessage: data.ErrorMessage || `HTTP ${response.status}`
+    };
+  }
+  return data;
 }
 
-export async function submitProductAction({ action, select_data }) {
+export async function submitProductAction(payload) {
   if (getUseMock()) {
-    await delay(300);
-    try {
-      for (const sel of select_data) {
-        const idx = localProducts.findIndex(
-          (p) => p.c_no === sel.c_no && p.CustomizedMainProductId === sel.CustomizedMainProductId
-        );
-        if (idx === -1) continue;
+    await delay();
+    const { action, select_data = [] } = payload;
 
-        const target = localProducts[idx];
+    try {
+      for (const item of select_data) {
+        const idx = mockProducts.findIndex(
+          (p) =>
+            p.c_no === item.c_no &&
+            p.CustomizedMainProductId === item.CustomizedMainProductId
+        );
+        if (idx === -1) {
+          throw new Error(`${item.CustomizedMainProductId} 找不到對應的商品資料`);
+        }
+
+        const prod = mockProducts[idx];
+
         if (action === 'ApproveOn') {
-          if (target.status_id !== '0' && target.status_id !== '00') {
-            return {
-              Success: 'N',
-              ErrorMessage: `${sel.CustomizedMainProductId} 本筆資料不在審核狀態，無法核准上架`,
-            };
+          if (prod.status_id !== '0' && prod.status_id !== '00') {
+            throw new Error(
+              `${item.CustomizedMainProductId} 本筆資料不在審核狀態，無法核准上架`
+            );
           }
-          target.status_id = '1';
-          target.status_name = '已上架';
-          if (!target.ProductId) {
-            target.ProductId = `${sel.platform.slice(0, 2).toUpperCase()}${Date.now().toString().slice(-6)}`;
+          prod.status_id = '1';
+          prod.status_name = STATUS_MAP['1'];
+          if (!prod.ProductId) {
+            prod.ProductId = `${item.platform.charAt(0)}${Date.now().toString().slice(-6)}`;
           }
         } else if (action === 'Off') {
-          target.status_id = '2';
-          target.status_name = '已下架';
+          prod.status_id = '2';
+          prod.status_name = STATUS_MAP['2'];
         } else if (action === 'ReOn') {
-          target.status_id = '1';
-          target.status_name = '已上架';
+          prod.status_id = '1';
+          prod.status_name = STATUS_MAP['1'];
         } else if (action === 'Delete') {
-          if (target.status_id === '1') {
-            return {
-              Success: 'N',
-              ErrorMessage: `${sel.CustomizedMainProductId} 本筆資料還在上架的狀態，不允許刪除`,
-            };
+          if (prod.status_id === '1') {
+            throw new Error(
+              `${item.CustomizedMainProductId} 本筆資料還在上架的狀態，不允許刪除`
+            );
           }
-          localProducts.splice(idx, 1);
-        }
-        if (localProducts[idx]) {
-          localProducts[idx].access_date = new Date().toISOString().replace('T', ' ').slice(0, 19);
+          mockProducts.splice(idx, 1);
         }
       }
       return { Success: 'Y' };
@@ -174,58 +105,275 @@ export async function submitProductAction({ action, select_data }) {
     }
   }
 
-  const res = await fetch(`${BASE_URL}Product/submit`, {
+  return requestJson(`${PRODUCT_BASE_URL}/submit`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-    credentials: 'include',
-    body: JSON.stringify({ action, select_data }),
+    body: JSON.stringify(payload)
   });
-  return res.json();
 }
 
-export async function saveNewProduct(payload) {
+export async function getProductList(params = {}) {
+  const page = Number(params.page) || 1;
+  const rows = Number(params.rows) || 10;
+
   if (getUseMock()) {
-    await delay(260);
-    const created = createMockProduct(payload);
-    localProducts.unshift(created);
-    return { Success: 'Y' };
+    await delay();
+    const { platform = '', key = '', status_id = '' } = params;
+
+    const filtered = mockProducts.filter((item) => {
+      if (platform && item.platform !== platform) return false;
+      if (status_id && item.status_id !== status_id) return false;
+      if (key) {
+        const kw = key.toLowerCase();
+        const match =
+          (item.ProductId || '').toLowerCase().includes(kw) ||
+          (item.CustomizedMainProductId || '').toLowerCase().includes(kw) ||
+          (item.ProductName || '').toLowerCase().includes(kw);
+        if (!match) return false;
+      }
+      return true;
+    });
+
+    const totalRecords = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalRecords / rows));
+    const start = (page - 1) * rows;
+    const pagedRows = filtered.slice(start, start + rows).map((p) => ({
+      ...p,
+      CommissionRate: calcCommissionRate(p.SalePrice, p.CostPrice)
+    }));
+
+    return {
+      page,
+      total: totalPages,
+      records: totalRecords,
+      Success: 'Y',
+      rows: pagedRows
+    };
   }
 
-  const res = await fetch(`${BASE_URL}Product/saveProduct`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-    credentials: 'include',
-    body: JSON.stringify(payload),
+  const query = new URLSearchParams({
+    page: String(page),
+    rows: String(rows)
   });
-  return res.json();
+
+  // 配合目前 ProductController 以 POST + JSON body 讀取查詢條件
+  return requestJson(`${PRODUCT_BASE_URL}/getProduct?${query.toString()}`, {
+    method: 'POST',
+    body: JSON.stringify({
+      platform: params.platform || 'momo',
+      status_id: params.status_id || '',
+      key: params.key || ''
+    })
+  });
 }
 
-export async function uploadProductImage({ file, c_no = 'C001' }) {
+export async function saveProduct(payload) {
   if (getUseMock()) {
-    await delay(200);
-    if (file.size > 1048576) {
-      return { Success: 'N', ErrorMessage: `${file.name} 圖檔超過 1M，無法上傳` };
+    await delay();
+    try {
+      const cNo = (payload.c_no || 'C001').trim();
+      const rawId = (payload.CustomizedMainProductId || '').trim();
+      const mainId = `${cNo}-${rawId}`;
+      const productName = payload.ProductName || '';
+      const briefDesc = payload.brief_desc || '';
+      const detailDesc = payload.detail_desc || '';
+
+      if (productName.length > 130) {
+        throw new Error(`商品名稱 ${productName} 超過 130 個字元`);
+      }
+      if (detailDesc.length > 4000) {
+        throw new Error('商品介紹不得超過 4000 個字元');
+      }
+      if (briefDesc.length > 50) {
+        throw new Error('商品簡述不得超過 50 個字元');
+      }
+      if (mainId.length > 30) {
+        throw new Error(`商品主貨號 ${mainId} 超過 30 個字元`);
+      }
+
+      const exists = mockProducts.some(
+        (p) => p.c_no === cNo && p.CustomizedMainProductId === mainId
+      );
+      if (exists) {
+        throw new Error(`商品主貨號 ${mainId} 已經存在`);
+      }
+
+      const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      const primaryPlatform =
+        payload.Yahoo === 'Y'
+          ? 'Yahoo'
+          : payload.Rakuten === 'Y'
+          ? 'Rakuten'
+          : payload.PChome === 'Y'
+          ? 'PChome'
+          : 'momo';
+
+      mockProducts.unshift({
+        platform: primaryPlatform,
+        status_id: '0',
+        status_name: STATUS_MAP['0'],
+        c_no: cNo,
+        c_name: 'Mock 廠商名稱',
+        CustomizedMainProductId: mainId,
+        ProductId: '',
+        ProductName: productName,
+        MarketPrice: Number(payload.MarketPrice) || 0,
+        SalePrice: Number(payload.SalePrice) || 0,
+        CostPrice: Number(payload.CostPrice) || 0,
+        Stock: String(payload.inv_qty || '0'),
+        CommissionRate: calcCommissionRate(payload.SalePrice, payload.CostPrice),
+        access_id: 'davidchung',
+        access_date: nowStr,
+        ...payload
+      });
+
+      return { Success: 'Y' };
+    } catch (err) {
+      return { Success: 'N', ErrorMessage: err.message };
     }
+  }
+
+  return requestJson(`${PRODUCT_BASE_URL}/saveProduct`, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function saveUpdProduct(payload) {
+  if (getUseMock()) {
+    await delay();
+    try {
+      const cNo = (payload.c_no || 'C001').trim();
+      const rawId = (payload.CustomizedMainProductId || '').trim();
+      const mainId = rawId.startsWith(`${cNo}-`) ? rawId : `${cNo}-${rawId}`;
+
+      if ((payload.ProductName || '').length > 130) {
+        throw new Error(`商品名稱 ${payload.ProductName} 超過 130 個字元`);
+      }
+      if ((payload.brief_desc || '').length > 50) {
+        throw new Error('商品簡述不得超過 50 個字元');
+      }
+      if ((payload.detail_desc || '').length > 4000) {
+        throw new Error('商品介紹不得超過 4000 個字元');
+      }
+
+      const target = mockProducts.find(
+        (p) => p.c_no === cNo && p.CustomizedMainProductId === mainId
+      );
+      if (!target) {
+        throw new Error(`找不到商品主貨號 ${mainId}`);
+      }
+
+      const coreChanged =
+        target.ProductName !== payload.ProductName ||
+        Number(target.MarketPrice) !== Number(payload.MarketPrice) ||
+        Number(target.SalePrice) !== Number(payload.SalePrice) ||
+        Number(target.CostPrice) !== Number(payload.CostPrice);
+
+      Object.assign(target, {
+        ProductName: payload.ProductName,
+        MarketPrice: Number(payload.MarketPrice) || 0,
+        SalePrice: Number(payload.SalePrice) || 0,
+        CostPrice: Number(payload.CostPrice) || 0,
+        Stock: String(payload.inv_qty ?? target.Stock),
+        brief_desc: payload.brief_desc ?? target.brief_desc,
+        detail_desc: payload.detail_desc ?? target.detail_desc,
+        CommissionRate: calcCommissionRate(payload.SalePrice, payload.CostPrice),
+        access_date: new Date().toISOString().replace('T', ' ').slice(0, 19)
+      });
+
+      const ret = {};
+      if (target.status_id !== '0' && target.status_id !== '00' && coreChanged) {
+        target.status_id = '00';
+        target.status_name = STATUS_MAP['00'];
+        if (payload.Yahoo === 'Y') ret.Success = 'R';
+        if (payload.Rakuten === 'Y') ret.Success_Rakuten = 'R';
+        if (payload.PChome === 'Y') ret.Success_PChome = 'R';
+        if (payload.momo === 'Y') ret.Success_momo = 'R';
+      } else {
+        if (payload.Yahoo === 'Y') ret.Success = 'Y';
+        if (payload.Rakuten === 'Y') ret.Success_Rakuten = 'Y';
+        if (payload.PChome === 'Y') ret.Success_PChome = 'Y';
+        if (payload.momo === 'Y') ret.Success_momo = 'Y';
+      }
+      if (Object.keys(ret).length === 0) ret.Success = 'Y';
+
+      return ret;
+    } catch (err) {
+      return { Success: 'N', ErrorMessage: err.message };
+    }
+  }
+
+  return requestJson(`${PRODUCT_BASE_URL}/saveUpdProduct`, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function uploadProductImage(file, cNo = 'C001') {
+  if (!file) {
+    return { Success: 'N', ErrorMessage: '上傳檔案為空' };
+  }
+  if (file.size > 1048576) {
+    return {
+      Success: 'N',
+      ErrorMessage: `${file.name} 圖檔超過 1M，無法上傳`
+    };
+  }
+
+  if (getUseMock()) {
+    await delay();
+    const ts = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 17);
+    const fileName = `${ts}.jpg`;
     return {
       Success: 'Y',
-      ImageURL: 'http://localhost:5173/mock-images',
-      CNO: c_no,
-      FileName: '20261214120000123.jpg',
+      ImageURL: 'https://mock-cdn.beyondplaza.com.tw/uploads',
+      CNO: cNo,
+      FileName: fileName
     };
   }
 
   const formData = new FormData();
-  formData.append('c_no', c_no);
   formData.append('file', file);
+  formData.append('c_no', cNo);
 
-  const res = await fetch(`${BASE_URL}Product/uploadImage`, {
+  const response = await fetch(`${PRODUCT_BASE_URL}/uploadImage`, {
     method: 'POST',
     credentials: 'include',
-    body: formData,
+    body: formData
   });
-  return res.json();
+  const rawText = await response.text();
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `預期 JSON 但收到 ${contentType || 'unknown'} (HTTP ${response.status}) @ ${PRODUCT_BASE_URL}/uploadImage：${rawText.slice(0, 200)}`
+    );
+  }
+  return rawText ? JSON.parse(rawText) : {};
 }
 
-export function resetMockProducts() {
-  localProducts = structuredClone(mockProductList);
+export async function getProductById(params) {
+  if (getUseMock()) {
+    await delay();
+    const found = mockProducts.find(
+      (p) =>
+        p.c_no === params.c_no &&
+        p.CustomizedMainProductId === params.CustomizedMainProductId
+    );
+    if (!found) {
+      return { Success: 'N', ErrorMessage: '查無此商品資料' };
+    }
+    return {
+      ...found,
+      Success: 'Y'
+    };
+  }
+
+  // 配合目前 ProductController 以 POST + JSON body 讀取 c_no 與 CustomizedMainProductId
+  return requestJson(`${PRODUCT_BASE_URL}/getProductById`, {
+    method: 'POST',
+    body: JSON.stringify({
+      c_no: params.c_no,
+      CustomizedMainProductId: params.CustomizedMainProductId
+    })
+  });
 }
