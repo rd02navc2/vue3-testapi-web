@@ -6,32 +6,29 @@ export const menus = [
   //dc-
   // { path: '/beyond-asset', title: '資訊設備換機歷史', component: () => import('./views/BeyondAsset.vue') },
   // { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') },
-  //12-15
-  { group: 'Yahoo 第三方', path: '/yahoo', title: '高階會員報表', component: () => import('./views/BossMemberReportPage.vue') },
-  { path: '/chickenSalePage', title: 'Chicken 銷售資料管理', component: () => import('./views/ChickenSalePage.vue') },
-  { path: '/financeReportPage', title: 'Finance 財務管理', component: () => import('./views/FinanceReportPage.vue') }, 
-  { path: '/keyinSalePage', title: 'Keyin 鍵入銷售資料管理', component: () => import('./views/KeyinSalePage.vue') },
-  { path: '/mallCategoryPage', title: 'MallCategory 商城類別管理', component: () => import('./views/MallCategoryPage.vue') },
-  { path: '/nameBasePage', title: 'NameBase 名字與身分資料管理', component: () => import('./views/NameBasePage.vue') },
-  { path: '/orderPage', title: 'Order 訂單管理', component: () => import('./views/OrderPage.vue') },
-  //12-21
-  { path: '/POSUpgradePage', title: 'POS 系統版更管理', component: () => import('./views/POSUpgradePage.vue') },
-  { path: '/productDashboard', title: 'Product 產品管理', component: () => import('./views/ProductDashboard.vue') },
-  { path: '/productUploadDashboard', title: 'ProductUpload 產品上傳與價格管理', component: () => import('./views/ProductUploadDashboard.vue') },
-  { path: '/yahooReportDashboard', title: 'Report 報表與檔案下載', component: () => import('./views/YahooReportDashboard.vue') },
-  { path: '/returnManagementDashboard', title: 'Return 退貨管理', component: () => import('./views/ReturnManagementDashboard.vue') },
-  { path: '/storeCategoryDashboard', title: 'StoreCategory 商店類別管理', component: () => import('./views/StoreCategoryDashboard.vue') },
-  { path: '/storePaymentDashboard', title: 'StorePayment 商店付款方式管理', component: () => import('./views/StorePaymentDashboard.vue') },
-  { path: '/storeShippingDashboard', title: ' StoreShipping 商店出貨與物流方式管理', component: () => import('./views/StoreShippingDashboard.vue') },
-  { path: '/supplierDashboard', title: 'Supplier 供應商管理', component: () => import('./views/SupplierDashboard.vue') },
-  { path: '/sushiSaleDashboard', title: 'Sushi 壽司銷售與上傳管理', component: () => import('./views/SushiSaleDashboard.vue') },
-  { path: '/theaterSaleDashboard', title: 'Theater 影城銷售與上傳管理', component: () => import('./views/TheaterSaleDashboard.vue') },
-  { path: '/uniqloSaleDashboard', title: ' Uniqlo 銷售與上傳管理', component: () => import('./views/UniqloSaleDashboard.vue') },
-  { path: '/webSignDashboard', title: 'WebSign 網頁簽到管理', component: () => import('./views/WebSignDashboard.vue') },
-  { path: '/beyond-asset', title: '資訊設備換機歷史', component: () => import('./views/BeyondAsset.vue') },
-  { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') },
 
-  //dc-
+  //12-25
+  { group: 'Surrounding', path: '/surrounding', title: '門禁系統', component: () => import('./views/DoorControlDashboardSurrounding.vue') },
+  { path: '/vipRoomControlDashboard', title: '門禁系統 - VIP室 ', component: () => import('./views/VipRoomControlDashboard.vue') },
+  { path: '/posDashboard', title: 'POS 查詢與發票', component: () => import('./views/PosDashboard.vue') },
+  { path: '/mobilePayDashboard', title: 'POS 行動支付', component: () => import('./views/MobilePayDashboard.vue') },
+  { path: '/readingSpacePrivilegeDashboard', title: 'POS / POS2 讀書空間與 POS 權益', component: () => import('./views/ReadingSpacePrivilegeDashboard.vue') },
+  { path: '/pos2MasterDashboard', title: 'POS2／SPOS 基礎資料', component: () => import('./views/Pos2MasterDashboard.vue') },
+  //12-28
+  { path: '/appMasterDashboard', title: 'APP 基礎資料與贈品券', component: () => import('./views/AppMasterDashboard.vue') },
+  { path: '/pos2PaymentDashboard', title: 'POS2／SPOS 交易與行動支付', component: () => import('./views/Pos2PaymentDashboard.vue') },
+
+
+
+
+  { path: '/bonusPointDashboard', title: 'Bonus 點數 ', component: () => import('./views/BonusPointDashboard.vue') },
+  { path: '/hiefPayDashboard', title: '點數 hiefPay ', component: () => import('./views/HiefPayDashboard.vue') },
+  { path: '/cardTypeDashboard', title: 'APP -卡片類型 ', component: () => import('./views/CardTypeDashboard.vue') },
+  { path: '/counterDashboard', title: '門禁系統 ', component: () => import('./views/CounterDashboard.vue') },
+
+
+
+
   //12-16
   { group: 'Report APP', path: '/app-report2', title: 'AppReport 報表系統', component: () => import('./views/AppCounterDashboard.vue') },
   { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
@@ -60,6 +57,33 @@ export const menus = [
   { path: '/reportCatchDashboard', title: 'ReportCatch 擷取報表管理系統', component: () => import('./views/ReportCatchDashboard.vue') },
   { path: '/tSProcessReportDashboard.vue', title: 'TSProcess / Report 處理程序與電商管理系統', component: () => import('./views/TSProcessReportDashboard.vue') },
   { path: '/VipRoomDashboard', title: 'VipRoom 貴賓室管理系統', component: () => import('./views/VipRoomDashboard.vue') },
+  { path: '/webSignDashboardReport', title: 'WebSign 線上簽到退管理系統', component: () => import('./views/WebSignDashboardReport.vue') },
+
+  //12-15
+  { group: 'Yahoo 第三方', path: '/yahoo', title: '高階會員報表', component: () => import('./views/BossMemberReportPage.vue') },
+  { path: '/chickenSalePage', title: 'Chicken 銷售資料管理', component: () => import('./views/ChickenSalePage.vue') },
+  { path: '/financeReportPage', title: 'Finance 財務管理', component: () => import('./views/FinanceReportPage.vue') }, 
+  { path: '/keyinSalePage', title: 'Keyin 鍵入銷售資料管理', component: () => import('./views/KeyinSalePage.vue') },
+  { path: '/mallCategoryPage', title: 'MallCategory 商城類別管理', component: () => import('./views/MallCategoryPage.vue') },
+  { path: '/nameBasePage', title: 'NameBase 名字與身分資料管理', component: () => import('./views/NameBasePage.vue') },
+  { path: '/orderPage', title: 'Order 訂單管理', component: () => import('./views/OrderPage.vue') },
+  //12-21
+  { path: '/POSUpgradePage', title: 'POS 系統版更管理', component: () => import('./views/POSUpgradePage.vue') },
+  { path: '/productDashboard', title: 'Product 產品管理', component: () => import('./views/ProductDashboard.vue') },
+  { path: '/productUploadDashboard', title: 'ProductUpload 產品上傳與價格管理', component: () => import('./views/ProductUploadDashboard.vue') },
+  { path: '/yahooReportDashboard', title: 'Report 報表與檔案下載', component: () => import('./views/YahooReportDashboard.vue') },
+  { path: '/returnManagementDashboard', title: 'Return 退貨管理', component: () => import('./views/ReturnManagementDashboard.vue') },
+  { path: '/storeCategoryDashboard', title: 'StoreCategory 商店類別管理', component: () => import('./views/StoreCategoryDashboard.vue') },
+  { path: '/storePaymentDashboard', title: 'StorePayment 商店付款方式管理', component: () => import('./views/StorePaymentDashboard.vue') },
+  { path: '/storeShippingDashboard', title: ' StoreShipping 商店出貨與物流方式管理', component: () => import('./views/StoreShippingDashboard.vue') },
+  { path: '/supplierDashboard', title: 'Supplier 供應商管理', component: () => import('./views/SupplierDashboard.vue') },
+  { path: '/sushiSaleDashboard', title: 'Sushi 壽司銷售與上傳管理', component: () => import('./views/SushiSaleDashboard.vue') },
+  { path: '/theaterSaleDashboard', title: 'Theater 影城銷售與上傳管理', component: () => import('./views/TheaterSaleDashboard.vue') },
+  { path: '/uniqloSaleDashboard', title: ' Uniqlo 銷售與上傳管理', component: () => import('./views/UniqloSaleDashboard.vue') },
+  { path: '/webSignDashboard', title: 'WebSign 網頁簽到管理', component: () => import('./views/WebSignDashboard.vue') },
+  { path: '/beyond-asset', title: '資訊設備換機歷史', component: () => import('./views/BeyondAsset.vue') },
+  { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') },
+
 
 
 
