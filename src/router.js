@@ -15,8 +15,11 @@ export const menus = [
   { path: '/readingSpacePrivilegeDashboard', title: 'POS / POS2 讀書空間與 POS 權益', component: () => import('./views/ReadingSpacePrivilegeDashboard.vue') },
   { path: '/pos2MasterDashboard', title: 'POS2／SPOS 基礎資料', component: () => import('./views/Pos2MasterDashboard.vue') },
   //12-28
-  { path: '/appMasterDashboard', title: 'APP 基礎資料與贈品券', component: () => import('./views/AppMasterDashboard.vue') },
   { path: '/pos2PaymentDashboard', title: 'POS2／SPOS 交易與行動支付', component: () => import('./views/Pos2PaymentDashboard.vue') },
+  { path: '/appMasterDashboard', title: 'APP 基礎資料與贈品券', component: () => import('./views/AppMasterDashboard.vue') },
+  //12-29
+  { path: '/memberDashboardSurrounding', title: 'APP 會員', component: () => import('./views/MemberDashboardSurrounding.vue') },
+  { path: '/parkingDashboardSurrounding', title: '停車折抵（pss）', component: () => import('./views/ParkingDashboardSurrounding.vue') },
 
 
 
@@ -73,6 +76,8 @@ export const menus = [
   { path: '/productUploadDashboard', title: 'ProductUpload 產品上傳與價格管理', component: () => import('./views/ProductUploadDashboard.vue') },
   { path: '/yahooReportDashboard', title: 'Report 報表與檔案下載', component: () => import('./views/YahooReportDashboard.vue') },
   { path: '/returnManagementDashboard', title: 'Return 退貨管理', component: () => import('./views/ReturnManagementDashboard.vue') },
+  { path: '/shippingDashboard', title: 'Shipping 出貨與物流管理', component: () => import('./views/ShippingDashboard.vue') },
+  //12-30
   { path: '/storeCategoryDashboard', title: 'StoreCategory 商店類別管理', component: () => import('./views/StoreCategoryDashboard.vue') },
   { path: '/storePaymentDashboard', title: 'StorePayment 商店付款方式管理', component: () => import('./views/StorePaymentDashboard.vue') },
   { path: '/storeShippingDashboard', title: ' StoreShipping 商店出貨與物流方式管理', component: () => import('./views/StoreShippingDashboard.vue') },
