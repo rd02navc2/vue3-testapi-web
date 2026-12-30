@@ -23,12 +23,16 @@ export const menus = [
   { path: '/erpDashboard', title: 'ERP 介接與訊息推播', component: () => import('./views/ErpDashboard.vue') },
   { path: '/talkDashboard', title: 'Talk 對話系統', component: () => import('./views/TalkDashboard.vue') },
   //12-30
-  { group: 'Permission', path: '/Permission', title: 'Permission 系統', component: () => import('./views/AppCounterDashboard.vue') },
-  { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
+  { group: 'Permission', path: '/Permission', title: 'BI 業績快報與派報 Bi4Sales／BiMailBy001／CentryMailBy', component: () => import('./views/PermissionMailDashboard.vue') },
+  { path: '/permissionBiSyncDashboard', title: 'BI 日業績分析彙整 SyncBICounter／SyncBIDept／SyncBIFloor／SyncBISales', component: () => import('./views/PermissionBiSyncDashboard.vue') },
+  { path: '/permissionSyncDashboard', title: '會員與基礎資料同步 SyncMember／SyncFtpTSMember／SyncAppCounter／SyncSBD／SyncTSPoint', component: () => import('./views/PermissionSyncDashboard.vue') },
+  { path: '/yahooSyncDashboard', title: ' Yahoo 購物中心同步 SyncMain2Yahoo／CompYahooProduct／SyncYahoo*', component: () => import('./views/YahooSyncDashboard.vue') },
+  { path: '/marketplaceSyncDashboard', title: 'Momo／PChome／樂天同步 SyncMomo*／SyncPChome*／SyncRakuten*', component: () => import('./views/MarketplaceSyncDashboard.vue') },
+  { path: '/permissionOpsDashboard', title: '內部通知與系統作業 CheckBudgetDone／InformAsset／MailTask／SyncAD／BroadcastOff', component: () => import('./views/PermissionOpsDashboard.vue') },
 
 
   //
-  { group: 'Permission', path: '/Permission', title: 'Permission 系統', component: () => import('./views/AppCounterDashboard.vue') },
+  { group: 'Revenue', path: '/Revenue', title: 'Revenue 系統', component: () => import('./views/AppCounterDashboard.vue') },
   { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
 
   //12-16
