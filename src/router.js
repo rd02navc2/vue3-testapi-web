@@ -6,37 +6,35 @@ export const menus = [
   //dc-
   // { path: '/beyond-asset', title: '資訊設備換機歷史', component: () => import('./views/BeyondAsset.vue') },
   // { path: '/beyond-asset-it', title: '弱電網路設備換機歷史', component: () => import('./views/BeyondAssetIT.vue') },
-
-  //12-25
   { group: 'Surrounding', path: '/surrounding', title: '門禁系統', component: () => import('./views/DoorControlDashboardSurrounding.vue') },
   { path: '/vipRoomControlDashboard', title: '門禁系統 - VIP室 ', component: () => import('./views/VipRoomControlDashboard.vue') },
   { path: '/posDashboard', title: 'POS 查詢與發票', component: () => import('./views/PosDashboard.vue') },
   { path: '/mobilePayDashboard', title: 'POS 行動支付', component: () => import('./views/MobilePayDashboard.vue') },
   { path: '/readingSpacePrivilegeDashboard', title: 'POS / POS2 讀書空間與 POS 權益', component: () => import('./views/ReadingSpacePrivilegeDashboard.vue') },
   { path: '/pos2MasterDashboard', title: 'POS2／SPOS 基礎資料', component: () => import('./views/Pos2MasterDashboard.vue') },
-  //12-28
   { path: '/pos2PaymentDashboard', title: 'POS2／SPOS 交易與行動支付', component: () => import('./views/Pos2PaymentDashboard.vue') },
   { path: '/appMasterDashboard', title: 'APP 基礎資料與贈品券', component: () => import('./views/AppMasterDashboard.vue') },
-  //12-29
   { path: '/memberDashboardSurrounding', title: 'APP 會員', component: () => import('./views/MemberDashboardSurrounding.vue') },
+  { path: '/bonusPointDashboard', title: 'Bonus 紅利 ', component: () => import('./views/BonusPointDashboard.vue') },
+  { path: '/hiefPayDashboard', title: 'HiefPay / ChiefPay ', component: () => import('./views/HiefPayDashboard.vue') },
   { path: '/parkingDashboardSurrounding', title: '停車折抵（pss）', component: () => import('./views/ParkingDashboardSurrounding.vue') },
+  { path: '/ecDashboard', title: '電商會員（ec）', component: () => import('./views/EcDashboard.vue') },
+  { path: '/tsDashboard', title: '台新金流（OOA／PayPlus／TSPG／NCCC）', component: () => import('./views/TsDashboard.vue') },
+  { path: '/erpDashboard', title: 'ERP 介接與訊息推播', component: () => import('./views/ErpDashboard.vue') },
+  { path: '/talkDashboard', title: 'Talk 對話系統', component: () => import('./views/TalkDashboard.vue') },
+  //12-30
+  { group: 'Permission', path: '/Permission', title: 'Permission 系統', component: () => import('./views/AppCounterDashboard.vue') },
+  { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
 
 
-
-
-  { path: '/bonusPointDashboard', title: 'Bonus 點數 ', component: () => import('./views/BonusPointDashboard.vue') },
-  { path: '/hiefPayDashboard', title: '點數 hiefPay ', component: () => import('./views/HiefPayDashboard.vue') },
-  { path: '/cardTypeDashboard', title: 'APP -卡片類型 ', component: () => import('./views/CardTypeDashboard.vue') },
-  { path: '/counterDashboard', title: '門禁系統 ', component: () => import('./views/CounterDashboard.vue') },
-
-
-
+  //
+  { group: 'Permission', path: '/Permission', title: 'Permission 系統', component: () => import('./views/AppCounterDashboard.vue') },
+  { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
 
   //12-16
   { group: 'Report APP', path: '/app-report2', title: 'AppReport 報表系統', component: () => import('./views/AppCounterDashboard.vue') },
   { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
   { path: '/budgetDashboard', title: 'Budget 預算管理系統', component: () => import('./views/BudgetDashboard.vue') },
-  //12-17
   { path: '/campaignDashboard', title: 'Campaign 活動管理系統', component: () => import('./views/CampaignDashboard.vue') },
   { path: '/cardDashboard', title: 'Card 卡片點數設定系統', component: () => import('./views/CardDashboard.vue') },
   { path: '/catchDashboard', title: 'Catch 資訊擷取與查詢系統', component: () => import('./views/CatchDashboard.vue') },
@@ -44,13 +42,11 @@ export const menus = [
   { path: '/doorControlDashboard', title: 'DoorControl 門禁管制系統', component: () => import('./views/DoorControlDashboard.vue') },
   { path: '/employeeDashboard', title: 'Employee 員工資料管理系統', component: () => import('./views/EmployeeDashboard.vue') },
   { path: '/invoiceProcessDashboard', title: 'InvoiceProcess 發票處理系統', component: () => import('./views/InvoiceProcessDashboard.vue') },
-  //12-21
   { path: '/invoiceReportDashboard', title: 'InvoiceReport 發票報表系統', component: () => import('./views/InvoiceReportDashboard.vue') },
   { path: '/iTRequestDashboard', title: 'ITRequest 資訊需求系統', component: () => import('./views/ITRequestDashboard.vue') },
   { path: '/lineReportDashboard', title: 'LineReport Line 報表系統', component: () => import('./views/LineReportDashboard.vue') },
   { path: '/memberDashboard.vue', title: 'Member 會員管理系統', component: () => import('./views/MemberDashboard.vue') },
   { path: '/mKTRequestDashboard', title: 'MKTRequest 行銷需求管理系統', component: () => import('./views/MKTRequestDashboard.vue') },
-  //12-22
   { path: '/parkingDashboard', title: 'Parking 停車管理系統', component: () => import('./views/ParkingDashboard.vue') },
   { path: '/parkingReportDashboard', title: 'ParkingReport 停車報表管理系統', component: () => import('./views/ParkingReportDashboard.vue') },
   { path: '/posReportDashboard', title: 'PosReport POS 報表管理系統', component: () => import('./views/PosReportDashboard.vue') },
@@ -61,7 +57,6 @@ export const menus = [
   { path: '/tSProcessReportDashboard.vue', title: 'TSProcess / Report 處理程序與電商管理系統', component: () => import('./views/TSProcessReportDashboard.vue') },
   { path: '/VipRoomDashboard', title: 'VipRoom 貴賓室管理系統', component: () => import('./views/VipRoomDashboard.vue') },
   { path: '/webSignDashboardReport', title: 'WebSign 線上簽到退管理系統', component: () => import('./views/WebSignDashboardReport.vue') },
-
   //12-15
   { group: 'Yahoo 第三方', path: '/yahoo', title: '高階會員報表', component: () => import('./views/BossMemberReportPage.vue') },
   { path: '/chickenSalePage', title: 'Chicken 銷售資料管理', component: () => import('./views/ChickenSalePage.vue') },
