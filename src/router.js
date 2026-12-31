@@ -29,11 +29,19 @@ export const menus = [
   { path: '/yahooSyncDashboard', title: ' Yahoo 購物中心同步 SyncMain2Yahoo／CompYahooProduct／SyncYahoo*', component: () => import('./views/YahooSyncDashboard.vue') },
   { path: '/marketplaceSyncDashboard', title: 'Momo／PChome／樂天同步 SyncMomo*／SyncPChome*／SyncRakuten*', component: () => import('./views/MarketplaceSyncDashboard.vue') },
   { path: '/permissionOpsDashboard', title: '內部通知與系統作業 CheckBudgetDone／InformAsset／MailTask／SyncAD／BroadcastOff', component: () => import('./views/PermissionOpsDashboard.vue') },
+  //12-30
+  { group: 'Revenue', path: '/Revenue', title: 'BI 銷售與毛利分析系統', component: () => import('./views/BiDashboard.vue') },
+  { path: '/biCheckDashboard', title: 'BICheck 銷售與櫃位資料檢核系統', component: () => import('./views/BiCheckDashboard.vue') },
+  { path: '/biMailDashboard', title: 'BIMail / BIMailCentry / BIMailReport 郵件系統', component: () => import('./views/BiMailDashboard.vue') },
+  //12-31
+  { path: '/biReportDashboard', title: 'BIReport 報表 Excel 匯出與下載系統', component: () => import('./views/BIReportDashboard.vue') },
+  { path: '/biSetDashboard', title: 'BISet 業務對比日期設定系統', component: () => import('./views/BISetDashboard.vue') },
+  { path: '/budgetDashboardRevenue', title: 'Budget 預算與業績維護系統', component: () => import('./views/BudgetDashboardRevenue.vue') },
 
 
-  //
-  { group: 'Revenue', path: '/Revenue', title: 'Revenue 系統', component: () => import('./views/AppCounterDashboard.vue') },
-  { path: '/assetDashboard', title: 'Asset 資產盤點系統', component: () => import('./views/AssetDashboard.vue') },
+
+
+
 
   //12-16
   { group: 'Report APP', path: '/app-report2', title: 'AppReport 報表系統', component: () => import('./views/AppCounterDashboard.vue') },
